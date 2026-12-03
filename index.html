@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>當責與行動｜共識營工作坊</title>
+<style>
+:root{--paper:#fbf4e6;--card:#fffaf0;--ink:#3b2f29;--ink2:#85736a;--line:#dcc9a6;--org:#e2763a;--orgd:#c75f27;--grn:#6e9b67;--grnl:#e4efd8;--yel:#f8da7a;--yell:#fdf0c4;--red:#c8503e;--redl:#fbe1da;--sh:4px 4px 0 rgba(59,47,41,.14)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);background-image:radial-gradient(rgba(150,120,70,.11) 1px,transparent 1.3px);background-size:22px 22px;color:var(--ink);font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:14px 16px 100px}
+h1,h2,h3{font-family:"Kaiti TC","DFKai-SB","BiauKai","Noto Serif TC",serif;margin:0 0 10px;letter-spacing:.04em;line-height:1.35}
+h1{font-size:28px}h2{font-size:24px}h3{font-size:19px}
+.mark{background:linear-gradient(transparent 58%,var(--yel) 58%);padding:0 .2em}
+.sub{color:var(--ink2);margin:0 0 12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 2px 4px}
+.brand small{display:block;color:var(--ink2);font-size:13px;letter-spacing:.08em}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:20px 26px 22px 28px/26px 20px 28px 22px;box-shadow:var(--sh);padding:20px 22px;margin:18px 0;position:relative}
+.card.tape::before{content:"";position:absolute;top:-12px;left:30px;width:78px;height:22px;background:rgba(248,218,122,.8);transform:rotate(-3deg);border-radius:3px}
+.card.soft{background:#fff;box-shadow:none;border-color:var(--line)}
+.btn{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:9px 18px;border-radius:999px;cursor:pointer;box-shadow:3px 3px 0 rgba(59,47,41,.18);margin:4px 8px 4px 0;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(59,47,41,.18)}
+.btn.pri{background:var(--org);color:#fff}
+.btn.grn{background:var(--grn);color:#fff}
+.btn.small{padding:4px 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input,select,textarea{font:inherit;width:100%;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--org);box-shadow:0 0 0 3px rgba(226,118,58,.18)}
+textarea{min-height:84px;resize:vertical;overflow:hidden}textarea.code{overflow:auto}
+textarea.code{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;min-height:96px;word-break:break-all}
+input[type=checkbox],input[type=radio]{width:auto;margin-right:8px}
+.steps{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 12px;scrollbar-width:none}.steps::-webkit-scrollbar{display:none}
+.st{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border:2px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-weight:700;color:var(--ink2);font-size:15px}
+.st .n{width:26px;height:26px;border-radius:50%;background:var(--line);color:#fff;display:grid;place-items:center;font-size:14px}
+.st.on{border-color:var(--ink);color:var(--ink);background:var(--yel)}
+.st.on .n{background:var(--ink)}
+.st.done .n{background:var(--grn)}
+.st.lock{opacity:.45}
+.tabs{display:flex;gap:8px;margin:14px 0 0}
+.tab{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:16px 16px 0 0;padding:8px 18px;cursor:pointer;margin-bottom:-2px;position:relative;z-index:1;min-width:0}
+.tab.on{background:var(--card);border-bottom-color:var(--card)}
+.tabs+.card{margin-top:0;border-top-left-radius:0}
+.chip{display:inline-block;padding:1px 11px;border-radius:999px;border:2px solid var(--ink);font-size:14px;font-weight:700;background:#fff;margin-left:4px}
+.chip.ok{background:var(--grnl)}.chip.no{background:var(--redl)}.chip.wait{background:var(--yell)}
+.note{border-radius:14px;padding:10px 14px;margin:12px 0;border:2px solid var(--line);background:#fff}
+.note.ok{background:var(--grnl);border-color:var(--grn)}
+.note.no{background:var(--redl);border-color:var(--red)}
+.note.wait{background:var(--yell);border-color:#e0bb50}
+.score{display:flex;align-items:baseline;gap:14px;margin:18px 0 8px}
+.bign{font:800 44px/1 "Kaiti TC","DFKai-SB",serif}
+.bign small{font-size:18px;color:var(--ink2)}
+.bign.ok{color:var(--grn)}.bign.low{color:var(--red)}
+.bar{height:12px;background:#efe3c8;border-radius:99px;overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;background:var(--grn);border-radius:99px}
+.row2{display:flex;justify-content:space-between;font-size:15px;font-weight:700}
+.hints{margin:6px 0 0;padding-left:20px;color:#8a4a2a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.pick{border:2px solid var(--ink);background:#fff;border-radius:18px;padding:18px 10px;text-align:center;font-weight:800;font-size:19px;cursor:pointer;box-shadow:3px 3px 0 rgba(59,47,41,.14)}
+.pick:active{transform:translate(2px,2px)}
+.pick small{display:block;font-weight:400;color:var(--ink2);font-size:13px}
+.qa{border-left:6px solid var(--org);padding:2px 0 2px 14px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.qa b{display:block;font-size:14px;color:var(--ink2);letter-spacing:.05em}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmp .l{border-left:6px solid var(--org);background:#fff;border-radius:14px;padding:12px 16px}
+.cmp .r{border-left:6px solid var(--grn);background:#fff;border-radius:14px;padding:12px 16px}
+.cmp h3{margin-bottom:6px}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.big{font-size:22px;line-height:1.75}
+table{width:100%;border-collapse:collapse}
+td,th{padding:9px 8px;border-bottom:2px dotted var(--line);text-align:left;vertical-align:top}
+.timer{font:800 min(24vw,170px)/1.05 "Kaiti TC","DFKai-SB",serif;text-align:center;font-variant-numeric:tabular-nums;color:var(--ink)}
+.timer.warn{color:var(--red)}
+.stage{min-height:130px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 clamp(28px,6vw,60px)/1.3 "Kaiti TC","DFKai-SB",serif;background:var(--yell);border:2px dashed var(--ink);border-radius:22px;padding:18px}
+.pill{display:inline-block;background:var(--yell);border:2px solid var(--line);border-radius:999px;padding:1px 12px;margin:3px;font-size:15px}
+progress{width:100%;height:12px;accent-color:var(--org)}
+.bottom{position:sticky;bottom:0;background:linear-gradient(transparent,var(--paper) 30%);padding:18px 0 6px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;z-index:9;max-width:90vw;font-size:15px}
+.hide{display:none!important}.ask{position:fixed;inset:0;background:rgba(59,47,41,.45);display:grid;place-items:center;z-index:30;padding:16px}
+details{margin-top:8px}summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.pcard{border:2px solid #333;border-radius:14px;padding:6mm 7mm;height:132mm;display:flex;flex-direction:column;justify-content:space-between;background:#fff;break-inside:avoid;overflow:hidden}
+.pcard h2{text-align:center;margin:0;font-size:21px}.pcard .l{border-bottom:1.5px solid #333;min-height:9mm;margin:0 0 3mm}
+.pcard p{margin:1.5mm 0;font-size:13.5px;line-height:1.5}.pcard .f{text-align:center;color:#555;font-size:13px}
+@media (max-width:720px){.steps{gap:4px;flex-wrap:nowrap;overflow:visible}.st{padding:3px;gap:5px;font-size:14px;border-width:1.5px}.st .n{width:24px;height:24px;font-size:13px}td:first-child,th:first-child{white-space:nowrap}.st:not(.on) .t{display:none}.st.on{padding-right:12px}.tab{flex:1 1 0;padding:8px 4px;font-size:15px;text-align:center}.tab .chip{margin-left:4px;padding:0 8px}.cmp{grid-template-columns:1fr}h1{font-size:24px}.card{padding:16px 15px}.pcards{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:10mm}body{background:#fff}.noprint,.top,.steps{display:none!important}.wrap{padding:0;max-width:none}.pcards{display:grid}}
+
+</style>
+</head>
+<body>
+<div class="wrap" id="root"></div>
+<div id="toast" class="toast hide"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+'use strict';
+/* ============ 基本資料 ============ */
+const KEY='qf-wk-2026-v2';
+/* ===== 線上同步設定：三個都填才會連線，空白就是代碼模式 =====
+   url：Supabase 的 Project URL；key：anon（publishable）key，不能放 service_role；session：場次代號，要跟 SQL 建的一樣 */
+const CLOUD={url:'https://dssdzmzxhdabprjochqk.supabase.co',key:'sb_publishable_S2AMU1p6HMRJoQ0QwttAKQ_phMOuh89',session:'rehearsal'};
+// 套用 04 並確認相容後才開啟。候選版仍可用代碼模式完整試操作。
+const ONLINE_ENABLED=true;
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const GN=[['楊茜茜','周憶秀','劉碩','莊秀琴','蕭莉萍','余柏慶'],['李旻潔','李麗琴','黃雅玲','王凱譽','林恆菁','蔡書傑'],['林祐誼','吳佳諭','林春寶','黃姿穎','温戌芝','陳如山'],['蔡易玲','陳儀芳','王嬙妃','洪婷琍','林俊賢','吳龍生'],['楊伊雯','黃鈺茱','鄭寶玲','杜妮珊','關惠芬','吳春婷'],['許詩瑋','吳彌暘','賴宜君','吳秀嬌','呂欣蒨','嚴雅馨'],['葉于嘉','蔡欣玲','楊于萱','林家瑞','王鳯鳴','藍淑美']];
+const T=[
+['交辦的事情總是沒有下文','主動追蹤與成果當責','我已經交辦了。','我要確認事情是否落實。','有哪些已經交辦，卻遲遲未能落實的事項？'],
+['相同的問題一再發生','根因分析與持續改善','我已經提醒很多次了。','我可以改變什麼，避免問題再次發生？','有哪些問題已經多次處理，卻仍反覆發生？'],
+['跨部門合作遇到阻礙','打破本位主義、主動協作','這不是我部門的事。','我能為共同目標做些什麼？','有哪些共同工作因部門合作困難而無法推進？'],
+['面對新政策，團隊抗拒改變','主管的影響力與行動力','同仁不願意配合，我也沒辦法。','我要如何帶領團隊改變？','有哪些新制度或工具已推動，卻未能有效落實？'],
+['發現問題，卻習慣等待上級指示','主動思考與決策能力','等上級指示，我再處理。','在我的權責範圍內，可以先做什麼？','有哪些已發現的問題因等待指示而未能及時改善？'],
+['團隊沒有達成預期目標','結果導向與管理責任','大家都已經很努力了。','我要如何帶領團隊達成目標？','有哪些工作投入許多資源，卻未達成預期成果？'],
+['面對問題時，習慣歸咎於外在因素或他人','自我覺察與主動承擔','這不是我的問題，是環境或他人造成的。','即使有外在限制，我還有哪些可以改變的地方？','有哪些問題常歸因於人力、制度或他人，卻較少檢視自身管理方式？']];
+const TR=[{k:'sh',name:'生輔課現場'},{k:'ns',name:'非生輔課現場'}];
+const ROLES=['機構長','督導','課級主管','組長','行政主管','其他'];
+const F=[
+['role','情境中的主管角色','','select'],
+['goal','原本期待達成的目標','原本希望達到什麼成果？'],
+['actual','實際發生的情形','發生了什麼事？跟預期的落差是什麼？'],
+['impact','造成的影響','對長輩、同仁、部門或組織有什麼影響？寫得出人數更好'],
+['done','已試過的做法與結果','試過什麼、為什麼沒有改善？若尚未試過，說明原因。'],
+['b1','視角一｜角色與卡點','寫出第一方是誰、要完成什麼、承受什麼壓力，以及實際卡在哪裡'],
+['b2','視角二｜角色與卡點','換到另一方：對方是誰、擔心什麼、面對哪些限制？'],
+['dilemma','主管的兩難或顧慮','需要同時兼顧哪些事？'],
+['authority','主管能動用的權責與資源','可以自己決定、協調或調整什麼？'],
+['reporter','現場回應的出題人','填寫出題人姓名或職務，發表後請他直接回應。']];
+const QL=[['核心管理問題','這件事真正的問題是什麼？'],['管理責任','主管應該承擔哪些責任？'],['課程觀念','用了今天課程哪些觀念或工具？為什麼、怎麼用？'],['具體行動','下次遇到問題，先做哪一步？例如調整 SOP 或建立回報機制。'],['驗證成果','用什麼紀錄或指標判斷有效？'],['行動負責人','誰把結果帶出來？需要哪個單位協作？'],['完成期限','何時啟動？何時完成或檢查？'],['例外處理','遇到延誤、無人回應或做不到時，由誰接手、怎麼處理？']];
+const CASE_STATUS=[['trial','可試行'],['failed','曾試過無效'],['open','待釐清']];
+const AGENDA=[['01','當責與行動課程',30],['02','小組主題抽籤及活動說明',10],['03','小組情境討論及出題',20],['04','主辦方審題＋休息',10],['05','團體討論及解題',30],['06','生成報告＋下午茶',30],['07','小組成果發表',56],['08','講評互動、共識收斂與個人行動承諾',44]];
+const len=s=>Array.from(String(s??'').replace(/^\s+|\s+$/g,'')).length;
+const genericAction=s=>/^(?:(?:請|應|須|要|需|大家|各自|彼此|跨科室|跨部門|共同|加強|密切|多|互相|相互|保持|做好|認真|積極|有效|落實|配合|合作|溝通|尊重|協調|追蹤|負責|工作|本分)[\s，。！？、；：,.!?;:及與和並]*)+$/.test(String(s??'').trim());
+function questionMissing(q){
+  const missing=F.filter(([key])=>len(q[key])<(key==='role'?1:key==='reporter'?2:8)).map(([,label])=>label);
+  if(len(q.b1)>=8&&String(q.b1).trim()===String(q.b2??'').trim())missing.push('兩方的視角請分開寫');
+  return missing;
+}
+const answerReady=(i,v)=>len(v)>=(i===5||i===6?2:8)&&!genericAction(v);
+
+/* ============ 狀態 ============ */
+const fresh=()=>({role:null,g:0,theme:null,tab:'sh',step:1,
+  q:{sh:{},ns:{}},status:'draft',returnNote:'',submittedAt:0,
+  pack:null,ans:{sh:Array(QL.length).fill(''),ns:Array(QL.length).fill('')},locked:false,lockedAt:0,
+  ai:{sh:{prompt:'',reply:'',extra:''},ns:{prompt:'',reply:'',extra:''}},sentA:false,
+  host:{tab:'agenda',inbox:{},results:{},fb:{},cases:{},consensus:'',themeMap:Array(7).fill(null),slots:[],reported:[],pick:4,last:'',names:GN.flat().join('\n'),scope:'all',nameDrawn:[],cur:-1,sel:null,rsel:null}});
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object'){const f=fresh();const m={...f,...x};m.host={...f.host,...(x.host||{})};m.q={...f.q,...(x.q||{})};m.ans={...f.ans,...(x.ans||{})};m.ai={...f.ai,...(x.ai||{})};return m}}catch(e){}return fresh()}
+let S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('這個瀏覽器存不了資料，請記得匯出備份')}if(typeof clAfterSave==='function')clAfterSave()}
+let toastT=null;
+function ask(msg,yes){const old=document.getElementById('ask');if(old)old.remove();const o=document.createElement('div');o.id='ask';o.className='ask';o.innerHTML='<div class="card" style="max-width:440px;width:100%;margin:0"><p style="margin-top:0">'+E(msg)+'</p><button class="btn pri" id="askY">確定</button><button class="btn" id="askN">取消</button></div>';document.body.appendChild(o);document.getElementById('askY').onclick=function(){o.remove();yes()};document.getElementById('askN').onclick=function(){o.remove()}}
+function toast(m){const t=$('toast');if(!t)return;t.textContent=m;t.classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add('hide'),2600)}
+
+/* ============ 代碼傳遞 ============ */
+const b64=s=>btoa(unescape(encodeURIComponent(s)));
+const unb64=s=>decodeURIComponent(escape(atob(s)));
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)};
+function mk(type,g,data){const b=b64(JSON.stringify(data));return 'QF1:'+type+':'+g+':'+b+':'+hash(b)}
+function parse(raw){
+  const t=String(raw||'').replace(/\s+/g,'');
+  const m=t.match(/QF1:([A-Z]):(\d):([A-Za-z0-9+\/=]+):([a-z0-9]+)/);
+  if(!m)return {err:'找不到有效的代碼，請整段貼上（從 QF1 開始）'};
+  if(hash(m[3])!==m[4])return {err:'代碼不完整，可能少貼了一段，請重新複製'};
+  try{return {type:m[1],g:+m[2],data:JSON.parse(unb64(m[3]))}}catch(e){return {err:'代碼無法解讀'}}
+}
+function copyId(id){const el=$(id);if(!el)return;el.focus();el.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(el.value).then(()=>toast('已複製'),()=>toast(ok?'已複製':'請手動選取複製'))}else toast(ok?'已複製':'請手動選取複製')}
+function codeBox(id,val){return `<textarea class="code" id="${id}" readonly onclick="this.select()">${E(val)}</textarea><button class="btn small" onclick="copyId('${id}')">複製代碼</button>`}
+const nx=g=>(g+1)%7, pv=g=>(g+6)%7;
+
+/* ============ 共用顯示 ============ */
+function themeHint(i){const t=T[i];return `<div class="note wait"><b>${E(t[1])}</b><br>原有思維：<span class="pre">${E(t[2])}</span><br>當責思維：<span class="pre">${E(t[3])}</span><br><span style="color:var(--ink2)">${E(t[4])}</span></div>`}
+function scenHTML(q){const v=q||{};return `<div class="qa"><b>主管角色</b>${E(v.role||'—')}</div>`+F.slice(1).map(([k,t])=>`<div class="qa"><b>${E(t)}</b>${E(v[k]||'—')}</div>`).join('')}
+function scenText(q,title){const v=q||{};return (title?title+'\n':'')+F.map(([k,t])=>t+'：'+(v[k]||'（沒填）')).join('\n')}
+function compareHTML(d,big){
+  const out=TR.map(t=>{
+    const q=(d.qs||{})[t.k]||{},a=(d.ans||{})[t.k]||[],ai=(d.ai||{})[t.k]||{};
+    return `<div class="card ${big?'':'soft'}"><h2><span class="mark">${t.name}</span></h2>
+    <details ${big?'':'open'}><summary>題目（${E(q.role||'')}）</summary>${scenHTML(q)}</details>
+    <div class="cmp" style="margin-top:12px"><div class="l"><h3>我們組想的</h3>${QL.map((x,i)=>`<div class="qa ${big?'big':''}"><b>${x[0]}</b>${E(a[i]||'—')}</div>`).join('')}</div>
+    <div class="r"><h3>AI 幫我們多想到的</h3><div class="pre ${big?'big':''}">${E(ai.extra||'—')}</div>
+    <details><summary>我們怎麼問 AI</summary><div class="pre">${E(ai.prompt||'—')}</div></details>
+    <details><summary>AI 的回答原文</summary><div class="pre">${E(ai.reply||'—')}</div></details></div></div></div>`}).join('');
+  return out;
+}
+function ownResult(){return {qs:S.pack?S.pack.qs:{},ans:S.ans,ai:S.ai}}
+
+/* ============ 外框 ============ */
+function render(){
+  let h=`<div class="top"><div class="brand"><small>清福長照集團｜2026 主管共識營</small><h1><span class="mark">當責與行動</span> 工作坊</h1>${ONLINE_ENABLED?'':'<small>彩排候選版｜可用代碼模式，線上同步等資料庫更新後啟用</small>'}</div><div class="noprint">`;
+  if(S.role==='group')h+=`<span class="chip wait">第${S.g+1}組</span>`;
+  if(S.role==='host')h+=`<span class="chip ok">主辦</span>`;
+  if(S.role)h+=clChip()+`<button class="btn small" onclick="switchRole()">換身份</button>`;
+  h+=`</div></div>`;
+  if(!S.role)h+=chooser();
+  else if(S.role==='group')h+=groupView();
+  else h+=hostView();
+  $('root').innerHTML=h;
+  window.scrollTo(0,0);
+  fitAll();
+}
+function fit(t){if(!t||t.classList.contains('code'))return;t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'}
+function fitAll(){document.querySelectorAll('textarea').forEach(fit)}
+document.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA')fit(e.target)});
+window.addEventListener('resize',()=>fitAll());
+function chooser(){return `<div class="card tape"><h2><span class="mark">你是誰？</span></h2><p class="sub">一台裝置選一個身份。選好以後這台裝置會記住，不用每次重選。</p>
+<h3>我是第幾組</h3><div class="grid">${[0,1,2,3,4,5,6].map(i=>`<div class="pick" onclick="setRole('group',${i})">第 ${i+1} 組<small>${E(GN[i].slice(0,3).join('、'))}…</small></div>`).join('')}</div>
+<h3 style="margin-top:22px">我是主辦</h3><div class="pick" style="max-width:260px" onclick="setRole('host',0)">主辦台<small>議程、抽籤、審題、發題</small></div>${cloudSet()&&ONLINE_ENABLED?(cloudReady()?'<p class="sub" style="margin:18px 0 0">線上同步：選好身份後輸入桌卡上的密碼。</p>':'<p class="note no" style="margin:18px 0 0">連不上同步服務，請確認 Wi-Fi 後重新整理頁面。</p>'):''}</div>`}
+function setRole(r,g){if(cloudReady()){askPin(r,g);return}toast('連不上同步服務，請確認 Wi-Fi 後重新整理頁面')}
+function switchRole(){ask('要換身份嗎？資料還是會留在這台裝置。',()=>{clStop();S.role=null;save();render()})}
+
+/* ============ 組別端 ============ */
+const STEPS=[[1,'出題'],[2,'送審'],[3,'解題'],[4,'AI 對比'],[5,'送出成果'],[6,'展示'],[7,'承諾卡']];
+function qPass(){return S.theme!==null&&TR.every(({k})=>questionMissing(S.q[k]).length===0)}
+function canStep(n){switch(n){case 1:return true;case 2:return qPass()||S.status!=='draft';case 3:return !!S.pack;case 4:case 5:case 6:return S.locked;default:return true}}
+function stepDone(n){switch(n){case 1:return S.status==='submitted'||S.status==='approved';case 2:return !!S.pack;case 3:return S.locked;case 4:return !!(S.ai.sh.reply&&S.ai.ns.reply);case 5:return S.sentA;default:return false}}
+const LOCKMSG={2:'兩題都要填完必填欄位並選好主題，才能送審',3:'要等主辦發題給你們',4:'先把解題送出（鎖定）',5:'先把解題送出（鎖定）',6:'先把解題送出（鎖定）'};
+function goStep(n){if(!canStep(n)){toast(LOCKMSG[n]||'還不能到這一步');return}S.step=n;save();render()}
+function setTab(k){S.tab=k;save();render()}
+function groupView(){
+  const bar=`<div class="steps noprint">${STEPS.map(([n,t])=>`<div class="st ${S.step===n?'on':''} ${stepDone(n)&&S.step!==n?'done':''} ${canStep(n)?'':'lock'}" onclick="goStep(${n})"><span class="n">${stepDone(n)?'✓':n}</span><span class="t">${t}</span></div>`).join('')}</div>`;
+  return bar+[null,gStep1,gStep2,gStep3,gStep4,gStep5,gStep6,gStep7][S.step]();
+}
+/* --- 1 出題 --- */
+function setTheme(v){S.theme=v===''?null:+v;save();clTheme();render()}
+function setF(f,v){S.q[S.tab][f]=v;save();clMark('q',S.tab,f,v);updQuestion()}
+function questionCheck(k){
+  const missing=questionMissing(S.q[k]);
+  return missing.length?'<p class="sub">送審前請補上：'+missing.map(E).join('、')+'</p>':'<p class="sub">這題的必填欄位已填齊，由主辦審題。</p>';
+}
+function updQuestion(){
+  const box=$('qcheck');if(box)box.innerHTML=questionCheck(S.tab);
+  TR.forEach(({k})=>{const e=$('badge-'+k);if(!e)return;const ready=questionMissing(S.q[k]).length===0;e.textContent=ready?'已填齊':'待補';e.className='chip '+(ready?'ok':'no')});
+  const next=$('nextbtn');if(next)next.disabled=!qPass()&&['draft','returned'].includes(S.status);
+}
+function gStep1(){
+  const ro=S.status==='submitted'||S.status==='approved';const q=S.q[S.tab];
+  return `<div class="card tape"><h2><span class="mark">第 ${S.g+1} 組・出題</span></h2><p class="sub">寫生輔課與非生輔課各一題。每題請寫出雙方視角，並移除可辨識住民或同仁的案例細節。</p>
+  ${ro?'<div class="note ok">已送審，題目先鎖住。如果主辦退回，會再打開讓你們修改。</div>':''}
+  ${S.status==='returned'?`<div class="note no"><b>主辦退回，請補充：</b><br><span class="pre">${E(S.returnNote||'（沒有留言）')}</span></div>`:''}
+  <label style="margin-top:4px">我們抽到的主題</label><select ${ro?'disabled':''} onchange="setTheme(this.value)"><option value="">請選一個</option>${T.map((t,i)=>`<option value="${i}" ${S.theme===i?'selected':''}>${i+1}. ${E(t[0])}</option>`).join('')}</select>
+  ${S.theme!==null?themeHint(S.theme):''}</div>
+  <div class="tabs">${TR.map(t=>{const ready=questionMissing(S.q[t.k]).length===0;return `<button class="tab ${S.tab===t.k?'on':''}" onclick="setTab('${t.k}')">${t.name}<span class="chip ${ready?'ok':'no'}" id="badge-${t.k}">${ready?'已填齊':'待補'}</span></button>`}).join('')}</div>
+  <div class="card">${F.map(([k,t,p,type])=>type==='select'?`<label style="margin-top:0">${t}</label><select ${ro?'disabled':''} onchange="setF('${k}',this.value)"><option value="">請選一個</option>${ROLES.map(r=>`<option ${q[k]===r?'selected':''}>${r}</option>`).join('')}</select>`:`<label>${t}</label><textarea ${ro?'disabled':''} maxlength="2000" placeholder="${E(p)}" oninput="setF('${k}',this.value)">${E(q[k])}</textarea>`).join('')}
+  ${ro?'':`<div id="qcheck">${questionCheck(S.tab)}</div>`}</div>
+  <div class="bottom noprint"><button class="btn pri" id="nextbtn" ${(!qPass()&&['draft','returned'].includes(S.status))?'disabled':''} onclick="goStep(2)">下一步：送審</button>${!qPass()&&['draft','returned'].includes(S.status)?'<div class="sub" style="font-size:14px;margin:0">兩題必填欄位都填齊，再選好主題。</div>':''}</div>`;
+}
+/* --- 2 送審 --- */
+function qPayload(){return {theme:S.theme,qs:S.q,at:S.submittedAt}}
+let SUBMITTING=false;
+async function makeSubmit(){if(SUBMITTING)return;SUBMITTING=true;try{await makeSubmit0()}finally{SUBMITTING=false}}
+async function makeSubmit0(){if(!qPass()){toast('兩題都要填完必填欄位並選好主題');return}
+  if(CL.on){if(!await clFlush()){toast(CLERR.net);return}const r=await crpc('wk_group_submit',{p_session:CLOUD.session,p_g:S.g,p_pin:CL.pin,p_scores:{format:2}});if(!r.ok){if(!clAuthErr(r))toast(clMsg(r));return}S.status='submitted';S.submittedAt=Date.now();S.returnNote='';save();render();toast('送出了，等主辦審題');return}
+  S.status='submitted';S.submittedAt=Date.now();S.returnNote='';save();render()}
+function applyReply(){
+  const r=parse($('reply').value);if(r.err){toast(r.err);return}
+  if(r.type==='R'){if(r.g!==S.g){toast('這是給第 '+(r.g+1)+' 組的退回通知，你們是第 '+(S.g+1)+' 組');return}S.status='returned';S.returnNote=r.data.note||'';S.step=1;save();render();toast('題目被退回，請補充後重新送審');return}
+  if(r.type==='P'){if(r.data.to!==S.g){toast('這是給第 '+(r.data.to+1)+' 組的題目，你們是第 '+(S.g+1)+' 組');return}S.pack=r.data;S.status='approved';S.step=3;save();render();toast('收到第 '+(r.data.from+1)+' 組的題目了');return}
+  toast('這不是主辦回覆的代碼')
+}
+function gStep2(){return gStep2Cloud()}
+function gStep2Cloud(){
+  const st=S.status;const box={draft:'',submitted:'<div class="note wait"><b>已送審</b>，主辦正在審。審完這裡會自動更新，不用重新整理。</div>',approved:'<div class="note ok"><b>主辦通過了！</b>你們的題目已經自動送給第 '+(nx(S.g)+1)+' 組。</div>',returned:'<div class="note no"><b>主辦退回，請補充：</b><br><span class="pre">'+E(S.returnNote||'（沒有留言）')+'</span><br>回到「出題」修改，改好再按送審。</div>'}[st]||'';
+  return `<div class="card tape"><h2><span class="mark">送審</span></h2>${st==='draft'||st==='returned'?`${box}<p>題目寫好了，按下去就會直接送到主辦那邊。</p><button class="btn pri" onclick="makeSubmit()">送審</button>${st==='returned'?'<button class="btn" onclick="goStep(1)">回出題修改</button>':''}`:box}</div>
+  <div class="card soft"><h2>你們要解的題目</h2>${S.pack?`<div class="note ok">第 ${pv(S.g)+1} 組的題目到了。</div><button class="btn pri" onclick="goStep(3)">開始解題</button>`:`<p class="sub" style="margin:0">等第 ${pv(S.g)+1} 組的題目通過審題，會自動出現在這裡。</p>`}</div>
+  <p class="sub noprint">網路一時斷掉也沒關係，先繼續寫，連回來會自動補送。</p>`;
+}
+function gStep2Code(){
+  const sub=S.status!=='draft'&&S.status!=='returned';
+  return `<div class="card tape"><h2><span class="mark">送審</span></h2>
+  ${!sub?`<p>題目寫好了。按下按鈕產生「送審代碼」，再傳給主辦。</p><button class="btn pri" onclick="makeSubmit()">產生送審代碼</button>`:`<div class="note ok">已產生送審代碼。把下面這一整串複製，傳給主辦。</div>${codeBox('code1',mk('Q',S.g,qPayload()))}<p class="sub">如果之後修改過題目，要回到「出題」改，再重新送審。</p>`}</div>
+  ${sub?`<div class="card"><h2>等主辦回覆</h2><p>主辦審完會傳回一段代碼：通過的話是「給你們解的題目」，退回的話是「要補充的地方」。整串貼在這裡。</p><textarea class="code" id="reply" placeholder="貼上主辦傳來的代碼（QF1:…）"></textarea><button class="btn pri" onclick="applyReply()">套用</button></div>`:''}`;
+}
+/* --- 3 解題 --- */
+function setA(i,v){S.ans[S.tab][i]=v;save();clMark('ans',S.tab,i,v);updAnswers()}
+function answerMissing(k){return QL.filter((_,i)=>!answerReady(i,S.ans[k][i])).map(([label])=>label)}
+function ansCount(){return TR.reduce((sum,{k})=>sum+QL.length-answerMissing(k).length,0)}
+function answerHint(){return TR.map(({k,name})=>{const missing=answerMissing(k);return missing.length?name+'待補：'+missing.join('、'):''}).filter(Boolean).join('。')}
+function updAnswers(){const hint=$('anshint');if(hint)hint.textContent=answerHint();const lock=$('lockbtn');if(lock)lock.disabled=ansCount()<QL.length*TR.length}
+function lockAns(){if(ansCount()<QL.length*TR.length){toast('請補完兩題的解法再鎖定');return}
+  ask('送出後這份「人腦版」就鎖定了，確定嗎？',async()=>{if(CL.on){if(!await clFlush()){toast(CLERR.net);return}const r=await crpc('wk_group_lock',{p_session:CLOUD.session,p_g:S.g,p_pin:CL.pin});if(!r.ok){if(!clAuthErr(r))toast(clMsg(r));return}}S.locked=true;S.lockedAt=Date.now();S.step=4;save();render()})}
+function gStep3(){
+  const p=S.pack,q=p.qs[S.tab],ro=S.locked;
+  return `<div class="card tape"><h2><span class="mark">解題</span>　第 ${p.from+1} 組出的題</h2><p class="sub">主題：${E(T[p.theme]?T[p.theme][0]:'')}。先用大家的腦袋想，不要先問 AI。</p>
+  ${p.theme!==null&&T[p.theme]?themeHint(p.theme):''}</div>
+  <div class="tabs">${TR.map(t=>`<button class="tab ${S.tab===t.k?'on':''}" onclick="setTab('${t.k}')">${t.name}</button>`).join('')}</div>
+  <div class="card"><details open><summary>看題目</summary>${scenHTML(q)}</details>
+  <h3 style="margin-top:18px">如果你是這位${E(q.role||'主管')}，要怎麼做？</h3>
+  ${QL.map((x,i)=>`<label>${i+1}. ${x[0]}<span class="sub" style="font-weight:400">　${x[1]}</span></label><textarea ${ro?'disabled':''} maxlength="2000" oninput="setA(${i},this.value)">${E(S.ans[S.tab][i])}</textarea>`).join('')}</div>
+  ${ro?'':`<p class="sub" id="anshint">${E(answerHint())}</p>`}
+  <div class="bottom noprint">${ro?'<span class="chip ok">已送出鎖定</span><button class="btn pri" onclick="goStep(4)">下一步：AI 對比</button>':`<button class="btn pri" id="lockbtn" ${ansCount()<QL.length*TR.length?'disabled':''} onclick="lockAns()">送出人腦版（鎖定）</button>`}</div>`;
+}
+/* --- 4 AI 對比 --- */
+function setAI(f,v){S.ai[S.tab][f]=v;save();clMark('ai',S.tab,f,v)}
+function copyThoughts(){const p=S.pack;const t=TR.map(x=>'【'+x.name+'】\n'+scenText(p.qs[x.k])+'\n\n我們組的想法：\n'+QL.map((y,i)=>y[0]+'：'+(S.ans[x.k][i]||'（沒寫）')).join('\n')).join('\n\n');
+  const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('已複製題目與我們的想法'),()=>toast(ok?'已複製':'複製失敗'));else toast(ok?'已複製題目與我們的想法':'複製失敗')}
+function gStep4(){
+  const ai=S.ai[S.tab];
+  return `<div class="card tape"><h2><span class="mark">AI 對比</span></h2><p class="sub">想法已鎖定。現在換你們自己的 AI 上場：怎麼問、問什麼，由你們決定。再把 AI 多想到的整理出來，讓大家看見 AI 幫了什麼。</p>
+  <div class="note wait">貼給 AI 的內容，不要出現可以認出住民或同仁的資訊。</div>
+  <button class="btn" onclick="copyThoughts()">複製題目與我們的想法（要貼給 AI 時用）</button></div>
+  <div class="tabs">${TR.map(t=>`<button class="tab ${S.tab===t.k?'on':''}" onclick="setTab('${t.k}')">${t.name}</button>`).join('')}</div>
+  <div class="card"><label style="margin-top:0">我們是怎麼問 AI 的</label><textarea maxlength="2000" oninput="setAI('prompt',this.value)" placeholder="把你們問 AI 的話貼在這裡">${E(ai.prompt)}</textarea>
+  <label>AI 的回答（最多 2000 字，較長請摘錄）</label><textarea style="min-height:160px" maxlength="2000" oninput="setAI('reply',this.value)">${E(ai.reply)}</textarea>
+  <label>AI 幫我們多想到的重點（自己圈 2～3 點）</label><textarea maxlength="2000" oninput="setAI('extra',this.value)" placeholder="例如：AI 提醒要設定追蹤的回報日；AI 想到要先跟護理長確認人力…">${E(ai.extra)}</textarea></div>
+  <div class="bottom noprint"><button class="btn pri" onclick="goStep(5)">下一步：送出成果</button></div>`;
+}
+/* --- 5 送出成果 --- */
+async function makeResult(){if(CL.on){if(!await clFlush()){toast(CLERR.net);return}const r=await crpc('wk_group_send_result',{p_session:CLOUD.session,p_g:S.g,p_pin:CL.pin});if(!r.ok){if(!clAuthErr(r))toast(clMsg(r));return}toast('送出了，主辦那邊會自動收到')}S.sentA=true;save();render()}
+function gStep5(){return gStep5Cloud()}
+function gStep5Cloud(){return `<div class="card tape"><h2><span class="mark">送出成果</span></h2>${S.sentA?'<div class="note ok"><b>已送出。</b>主辦那邊已經收到，發表時可以直接投影。之後再改 AI 對比的內容，也會自動更新。</div>':'<p>報告要用的內容都在這了。按下去就送到主辦那邊，發表時主辦可以直接投影。</p><button class="btn pri" onclick="makeResult()">送出成果</button>'}</div>
+  <div class="card soft"><b>主辦那邊投影不了時</b>：下一步「展示」可以直接用這台裝置全螢幕報告。</div>
+  <div class="bottom noprint"><button class="btn pri" onclick="goStep(6)">下一步：展示</button></div>`;return gStep5Cloud()}
+function gStep5Code(){
+  return `<div class="card tape"><h2><span class="mark">送出成果</span></h2>
+  ${!S.sentA?`<p>報告要用的內容都在這了。按下按鈕產生「成果代碼」，傳給主辦，主辦就能投影你們的對比頁。</p><button class="btn pri" onclick="makeResult()">產生成果代碼</button>`:`<div class="note ok">成果代碼產生了，整串複製貼給主辦。內容有改的話，按下面的重新產生。</div>${codeBox('code5',mk('A',S.g,{src:S.pack.from,theme:S.pack.theme,...ownResult()}))}<button class="btn small" onclick="makeResult()">重新產生</button>`}</div>
+  <div class="card soft"><b>主辦那邊沒連上時</b>：下一步「展示」可以直接用這台裝置全螢幕報告。</div>
+  <div class="bottom noprint"><button class="btn pri" onclick="goStep(6)">下一步：展示</button></div>`;
+}
+/* --- 6 展示 --- */
+function gStep6(){return `<div class="card tape"><h2><span class="mark">第 ${S.g+1} 組・成果展示</span></h2><p class="sub">發表時用。解題組說完，由第 ${S.pack.from+1} 組（出題組）回饋可不可行、有沒有幫助。</p><button class="btn noprint" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">全螢幕</button></div>${compareHTML(ownResult(),true)}`}
+/* --- 7 承諾卡 --- */
+function gStep7(){return `<div class="card tape"><h2><span class="mark">個人行動承諾</span></h2><p>承諾卡用紙本，親筆署名。最後的承諾，是把今天學的帶回日常。</p><button class="btn pri" onclick="cards(1)">預覽與列印承諾卡</button></div>`}
+function cards(n){S.prev=S.role==='group'?S.step:S.host.tab;S.view='cards';render2()}
+
+/* ============ 承諾卡（列印） ============ */
+function cardHTML(){return `<div class="pcard"><div><div style="text-align:center;color:#666;font-size:13px">清福長照集團｜2026 主管共識營</div><h2>我的當責行動承諾</h2><div style="text-align:center;color:#666;font-style:italic">一年後，期待看見不一樣的自己。</div></div>
+<div><p>經過今天的學習與自我反思，</p><p><b>未來一年，我承諾改變或持續精進的管理行為是：</b></p><div class="l"></div><p><b>為了實踐這份承諾，30 天內我將採取的第一個行動是：</b></p><div class="l"></div><p><b>一年後，我期待看見自己的改變是：</b></p><div class="l"></div></div>
+<div><p>承諾人（親筆署名）：＿＿＿＿＿＿＿＿＿</p><p>日期：＿＿＿＿＿＿＿＿＿</p><div class="f">當責，從自己開始；改變，從行動開始。</div></div></div>`}
+let cardN=8;
+function renderCards(){$('root').innerHTML=`<div class="top noprint"><h1>承諾卡</h1><div><button class="btn" onclick="closeCards()">回上一頁</button><button class="btn pri" onclick="window.print()">列印</button></div></div><div class="noprint card soft"><label style="margin-top:0">印幾張？（一頁 4 張）</label><input type="number" min="4" max="80" value="${cardN}" style="max-width:140px" onchange="cardN=Math.max(4,Math.min(80,+this.value||8));renderCards()"></div><div class="pcards">${Array.from({length:cardN},cardHTML).join('')}</div>`}
+function render2(){if(S.view==='cards')renderCards();else render()}
+function closeCards(){S.view=null;render()}
+
+/* ============ 主辦端 ============ */
+const HT=[['agenda','議程計時'],['draw','抽籤'],['review','收題審題'],['show','發表回饋'],['backup','備份與承諾卡']];
+function hostTab(t){S.host.tab=t;save();render()}
+function hostView(){return `<div class="steps noprint">${HT.map(([k,t])=>`<div class="st ${S.host.tab===k?'on':''}" onclick="hostTab('${k}')"><span class="n">${HT.findIndex(x=>x[0]===k)+1}</span><span class="t">${t}</span></div>`).join('')}</div>`+({agenda:hAgenda,draw:hDraw,review:hReview,show:hShow,backup:hBackup})[S.host.tab]()}
+/* --- 議程計時 --- */
+let TM={total:0,left:0,run:false,end:0,iv:null,label:''};
+const tfmt=x=>{x=Math.max(0,Math.ceil(x));return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+function tset(sec,label){clearInterval(TM.iv);TM={total:sec,left:sec,run:false,end:0,iv:null,label:label||''};render()}
+function tstart(){if(TM.run||TM.left<=0)return;TM.run=true;TM.end=Date.now()+TM.left*1000;TM.iv=setInterval(ttick,250);render()}
+function tpause(){if(!TM.run)return;TM.left=(TM.end-Date.now())/1000;TM.run=false;clearInterval(TM.iv);render()}
+function tadd(sec){TM.total+=sec;if(TM.run)TM.end+=sec*1000;else TM.left+=sec;render()}
+function ttick(){TM.left=(TM.end-Date.now())/1000;if(TM.left<=0){TM.left=0;TM.run=false;clearInterval(TM.iv);beep();if(S.role==='host'&&S.host.tab==='agenda')render();return}const e=$('tdisp');if(e){e.textContent=tfmt(TM.left);e.className='timer'+(TM.left<=30?' warn':'')}const p=$('tprog');if(p)p.value=TM.total-TM.left}
+function beep(){try{const A=window.AudioContext||window.webkitAudioContext;const c=new A();for(let i=0;i<3;i++){const o=c.createOscillator(),gn=c.createGain();o.connect(gn);gn.connect(c.destination);o.frequency.value=880;gn.gain.value=.15;o.start(c.currentTime+i*.35);o.stop(c.currentTime+i*.35+.2)}}catch(e){}}
+function clock(startMin){const t=13*60+10+startMin;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+function startPhase(i){S.host.cur=i;save();tset(AGENDA[i][2]*60,AGENDA[i][0]+' '+AGENDA[i][1])}
+function hAgenda(){
+  const left=TM.run?Math.max(0,(TM.end-Date.now())/1000):TM.left;let acc=0;
+  return `<div class="card tape"><p class="sub" style="margin:0;text-align:center">${E(TM.label||'選一個環節開始計時')}</p><div id="tdisp" class="timer ${left<=30&&left>0?'warn':''}">${tfmt(left)}</div><progress id="tprog" max="${TM.total||1}" value="${Math.max(0,TM.total-left)}"></progress>
+  <p style="text-align:center;margin-bottom:0"><button class="btn pri" onclick="tstart()" ${TM.run||left<=0?'disabled':''}>開始</button><button class="btn" onclick="tpause()" ${TM.run?'':'disabled'}>暫停</button><button class="btn" onclick="tset(TM.total,TM.label)">重設</button><button class="btn" onclick="tadd(60)">加 1 分鐘</button></p></div>
+  <div class="card"><h2><span class="mark">12/8 下午議程</span></h2><table><thead><tr><th>開始</th><th>環節</th><th>分</th><th></th></tr></thead><tbody>${AGENDA.map((a,i)=>{const s=clock(acc);acc+=a[2];return `<tr style="${S.host.cur===i?'background:var(--yell)':''}"><td>${s}</td><td>${a[0]}　${E(a[1])}</td><td>${a[2]}</td><td><button class="btn small" onclick="startPhase(${i})">計時</button></td></tr>`}).join('')}</tbody></table>
+  <p class="sub">13:10 開始。「講評與承諾」是剩下的時間，到 17:00 為止。</p></div>
+  <div class="card"><h3>每組發表（8 分）</h3>${[['出題組說明情境',120],['解題組分享解方',240],['出題組回饋可行性',120]].map(([n,s])=>`<button class="btn" onclick="tset(${s},'${n}')">${n}（${s/60} 分）</button>`).join('')}<h3 style="margin-top:14px">常用</h3>${[1,3,5,10,15].map(m=>`<button class="btn" onclick="tset(${m*60},'${m} 分鐘')">${m} 分</button>`).join('')}<p class="sub">時間到會響三聲，最後 30 秒數字變紅。切到別頁計時照跑。</p></div>`;
+}
+/* --- 抽籤 --- */
+let rolling=false;const idx7=[0,1,2,3,4,5,6];const pickOne=a=>a[Math.floor(Math.random()*a.length)];
+function roll(items,done){const el=$('stage');let n=0;const iv=setInterval(()=>{n++;if(el)el.textContent=pickOne(items);if(n>=14){clearInterval(iv);done()}},80)}
+const nameList=()=>S.host.names.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+const scopeList=()=>S.host.scope==='all'?nameList():(GN[+S.host.scope]||[]);
+function drawTheme(){const H=S.host;if(rolling)return;const gi=H.themeMap.indexOf(null);if(gi<0){toast('七組主題都抽完了');return}const t=pickOne(idx7.filter(i=>!H.themeMap.includes(i)));rolling=true;roll(T.map(x=>x[0]),()=>{rolling=false;H.themeMap[gi]=t;H.last='第'+(gi+1)+'組｜'+T[t][0];save();render()})}
+function drawThemeAll(){const H=S.host;const gs=idx7.filter(i=>H.themeMap[i]===null);if(!gs.length){toast('七組主題都抽完了');return}const left=idx7.filter(i=>!H.themeMap.includes(i));for(let i=left.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[left[i],left[j]]=[left[j],left[i]]}gs.forEach((gi,k)=>{H.themeMap[gi]=left[k]});H.last='七組主題都抽好了';save();render()}
+function resetTheme(){ask('清掉抽主題的結果？',()=>{S.host.themeMap=Array(7).fill(null);S.host.last='';save();render()})}
+function drawGroups(){const H=S.host;if(rolling)return;const left=idx7.filter(i=>!H.reported.includes(i));if(!left.length){toast('七組都抽完了');return}const n=Math.min(+H.pick||4,left.length);const pool=[...left],picked=[];while(picked.length<n)picked.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);rolling=true;roll(idx7.map(i=>'第'+(i+1)+'組'),()=>{rolling=false;H.slots.push(picked);H.reported.push(...picked);H.last='時段'+H.slots.length+'：'+picked.map(i=>'第'+(i+1)+'組').join('、');save();render()})}
+function undoGroups(){const H=S.host;if(!H.slots.length)return;const l=H.slots.pop();H.reported=H.reported.filter(x=>!l.includes(x));H.last='';save();render()}
+function resetGroups(){ask('清掉抽組上台的紀錄？',()=>{S.host.slots=[];S.host.reported=[];S.host.last='';save();render()})}
+function drawName(){const H=S.host;if(rolling)return;const all=scopeList();if(!all.length){toast('請先貼上名單');return}const left=all.filter(x=>!H.nameDrawn.includes(x));if(!left.length){toast('這個範圍的人都抽過了');return}const p=pickOne(left);rolling=true;roll(left,()=>{rolling=false;H.nameDrawn.push(p);H.last='抽到：'+p;save();render()})}
+function hDraw(){const H=S.host;const left=idx7.filter(i=>!H.reported.includes(i));const nl=scopeList(),nleft=nl.filter(x=>!H.nameDrawn.includes(x));
+return `<div class="card tape"><div id="stage" class="stage">${E(H.last||'按下面的按鈕開始抽')}</div></div>
+<div class="card"><h2><span class="mark">抽主題</span></h2><p class="sub">照第 1 組到第 7 組的順序，每按一次抽一組。</p><table><tbody>${idx7.map(i=>`<tr><td style="white-space:nowrap"><b>第${i+1}組</b></td><td class="sub" style="font-size:14px">${E(GN[i].join('、'))}</td><td>${H.themeMap[i]===null?'<span class="sub" style="white-space:nowrap">還沒抽</span>':E(T[H.themeMap[i]][0])}</td></tr>`).join('')}</tbody></table><button class="btn pri" onclick="drawTheme()">抽下一組</button><button class="btn" onclick="drawThemeAll()">剩下的一次抽完</button><button class="btn" onclick="resetTheme()">重置</button></div>
+<div class="card"><h2><span class="mark">抽組上台</span></h2><p class="sub">抽出來的是「解題組」，出題組是前一組。還沒抽：${left.length?left.map(i=>`<span class="pill">第${i+1}組</span>`).join(''):'沒有了'}</p><label style="margin-top:0">這次抽幾組</label><select style="width:auto" onchange="S.host.pick=+this.value;save()">${[1,2,3,4].map(n=>`<option value="${n}" ${+H.pick===n?'selected':''}>${n} 組</option>`).join('')}</select><div style="margin-top:8px"><button class="btn pri" onclick="drawGroups()">抽組上台</button><button class="btn" onclick="undoGroups()">退回上一次</button><button class="btn" onclick="resetGroups()">重置</button></div>${H.slots.map((s,k)=>`<p><b>時段${k+1}</b>：${s.map(x=>`第${x+1}組解題（第${pv(x)+1}組出題）`).join('、')}</p>`).join('')}</div>
+<div class="card"><h2><span class="mark">抽人</span></h2><label style="margin-top:0">抽人範圍</label><select style="width:auto" onchange="S.host.scope=this.value;save();render()"><option value="all" ${H.scope==='all'?'selected':''}>全體（用下面的名單）</option>${idx7.map(i=>`<option value="${i}" ${String(H.scope)===String(i)?'selected':''}>只抽第${i+1}組</option>`).join('')}</select><label>名單（一行一人）</label><textarea style="min-height:100px" oninput="S.host.names=this.value;save()">${E(H.names)}</textarea><p class="sub">名單只存在這台電腦的瀏覽器。這個範圍共 ${nl.length} 人，還沒抽 ${nleft.length} 人。</p><button class="btn pri" onclick="drawName()">抽 1 人</button><button class="btn" onclick="ask('清掉已抽紀錄？',()=>{S.host.nameDrawn=[];save();render()})">重置已抽</button><p>${H.nameDrawn.map(x=>`<span class="pill">${E(x)}</span>`).join('')}</p></div>`}
+/* --- 收題審題 --- */
+function intake(){const r=parse($('intake').value);if(r.err){toast(r.err);return}
+  if(r.type==='Q'){S.host.inbox[r.g]={...r.data,at:Date.now(),status:'pending',note:''};S.host.sel=r.g;toast('收到第 '+(r.g+1)+' 組的題目');}
+  else if(r.type==='A'){S.host.results[r.g]={...r.data,at:Date.now()};S.host.rsel=r.g;toast('收到第 '+(r.g+1)+' 組的成果');}
+  else{toast('這不是組別傳來的代碼');return}
+  save();render()}
+async function approve(g){if(CL.on){const r=await crpc('wk_host_review',{p_session:CLOUD.session,p_pin:CL.pin,p_g:g,p_action:'approve',p_note:''});if(!r.ok){if(!clAuthErr(r))toast(clMsg(r));return}toast('通過，第 '+(nx(g)+1)+' 組會自動收到題目')}S.host.inbox[g].status='approved';S.host.inbox[g].note='';save();render();if(CL.on)clPull()}
+async function retGroup(g){const n=($('note'+g)||{}).value||'';if(!n.trim()){toast('請寫下要補充的地方');return}
+  if(CL.on){const r=await crpc('wk_host_review',{p_session:CLOUD.session,p_pin:CL.pin,p_g:g,p_action:'return',p_note:n.trim()});if(!r.ok){if(!clAuthErr(r))toast(clMsg(r));return}toast('已退回，第 '+(g+1)+' 組會自動看到留言')}S.host.inbox[g].status='returned';S.host.inbox[g].note=n.trim();save();render();if(CL.on)clPull()}
+function selGroup(g){S.host.sel=g;save();render()}
+function hReview(){
+  const H=S.host,ib=H.inbox;const sel=H.sel!==null&&ib[H.sel]?H.sel:null;
+  const packCode=g=>mk('P',nx(g),{from:g,to:nx(g),theme:ib[g].theme,qs:ib[g].qs});
+  const st={pending:['待審','wait'],approved:['通過','ok'],returned:['退回','no']};
+  return `${CL.on?'<div class="card tape"><h2><span class="mark">收題</span></h2><p class="sub" style="margin:0">各組按送審，題目會自動出現在下面。按「看」審題，通過後會自動送給下一組。</p></div>':'<div class="card tape"><h2><span class="mark">收題</span></h2><p class="sub">各組傳來的代碼，整串貼在這裡，一次貼一個。</p><textarea class="code" id="intake" placeholder="貼上組別傳來的代碼（QF1:…）"></textarea><button class="btn pri" onclick="intake()">收下</button></div>'}
+  <div class="card"><h2><span class="mark">七組進度</span></h2><table>${idx7.map(g=>{const x=ib[g];const s=x?st[x.status]:[CL.on?'還沒送審':'還沒收到',''];return `<tr style="${sel===g?'background:var(--yell)':''}"><td><b>第${g+1}組</b></td><td>${x?E((T[x.theme]||['?'])[0]):''}</td><td><span class="chip ${s[1]}">${s[0]}</span></td><td>${x?`<button class="btn small" onclick="selGroup(${g})">看</button>`:''}</td></tr>`}).join('')}</table></div>
+  ${sel!==null?`<div class="card"><h2>第 ${sel+1} 組的題目</h2><p class="sub">主題：${E((T[ib[sel].theme]||['?'])[0])}</p>${TR.map(t=>`<h3>${t.name}</h3>${scenHTML(ib[sel].qs[t.k])}`).join('')}
+  <div style="margin-top:14px"><button class="btn grn" onclick="approve(${sel})">通過</button></div><label>要退回的話，請寫要補充什麼</label><textarea id="note${sel}" maxlength="2000" placeholder="例如：請補上車隊端的時間限制，以及先前試過的做法">${E(ib[sel].note)}</textarea><button class="btn" onclick="retGroup(${sel})">退回請補充</button>
+  ${ib[sel].status==='approved'?(CL.on?`<div class="note ok"><b>通過了。</b>已自動送給第 ${nx(sel)+1} 組。</div>`:`<div class="note ok"><b>通過了。</b>這是要傳給第 ${nx(sel)+1} 組（解題組）的代碼：</div>${codeBox('pk'+sel,packCode(sel))}`):''}
+  ${ib[sel].status==='returned'?(CL.on?`<div class="note no"><b>已退回。</b>第 ${sel+1} 組會自動看到留言，改好會再送審。</div>`:`<div class="note no"><b>已退回。</b>把這段代碼傳給第 ${sel+1} 組：</div>${codeBox('rt'+sel,mk('R',sel,{g:sel,note:ib[sel].note}))}`):''}</div>`:''}`}
+/* --- 發表回饋 --- */
+function setRs(g){S.host.rsel=g;save();render()}
+function setFb(g,f,v){const H=S.host;H.fb[g]={rate:'',note:'',lect:'',...H.fb[g],[f]:v};save();clFb(g)}
+const CASE_FIELDS=[['status','出題人回應'],['conclusion','現場結論'],['blocker','卡點／失效原因'],['next','下一步'],['owner','接手人或部門'],['due','回報日']];
+function caseKey(g,k){return g+'-'+k}
+function caseComplete(c){return CASE_STATUS.some(([id])=>id===c.status)&&!!(len(c.conclusion)&&len(c.next)&&len(c.owner)&&/^\d{4}-\d{2}-\d{2}$/.test(c.due||'')&&(c.status==='trial'||len(c.blocker)))}
+function caseStatusText(c){return (CASE_STATUS.find(([id])=>id===c.status)||[])[1]||'未記錄'}
+function trackedCase(g,k){return S.host.cases[caseKey(g,k)]||{}}
+function applyCaseEntry({g,k,field,value}){const key=caseKey(g,k);S.host.cases[key]={...S.host.cases[key],[field]:value}}
+function setCase(g,k,field,value){
+  const entry={g,k,field,value};applyCaseEntry(entry);save();clMarkCase(entry);
+  const done=caseComplete(trackedCase(g,k));
+  for(const prefix of ['case-list-','case-edit-']){
+    const badge=$(prefix+caseKey(g,k));if(badge){badge.textContent=done?'已記錄':'待補';badge.className='chip '+(done?'ok':'wait')}
+  }
+}
+function caseQuestion(g,k){return S.host.inbox[g]?.qs?.[k]||S.host.results[nx(g)]?.qs?.[k]||{}}
+function caseEditor(g,{k,name}){
+  const c=trackedCase(g,k),q=caseQuestion(g,k),key=caseKey(g,k),done=caseComplete(c);
+  const set=field=>`setCase(${g},'${k}','${field}',this.value)`;
+  return `<div class="card"><h3>${E(name)} <span id="case-edit-${key}" class="chip ${done?'ok':'wait'}">${done?'已記錄':'待補'}</span></h3>
+  <p class="sub">出題人：${E(q.reporter||'未填')}<br>${E(q.actual||'題目到齊前也可先記錄。')}</p>
+  <label for="case-status-${key}">出題人回應</label><select id="case-status-${key}" onchange="${set('status')}"><option value="">請選擇</option>${CASE_STATUS.map(([id,label])=>`<option value="${id}" ${c.status===id?'selected':''}>${label}</option>`).join('')}</select>
+  ${CASE_FIELDS.slice(1,4).map(([field,label])=>`<label for="case-${field}-${key}">${label}${field==='blocker'?'（無效或待釐清時請填）':''}</label><textarea id="case-${field}-${key}" maxlength="500" oninput="${set(field)}">${E(c[field])}</textarea>`).join('')}
+  <label for="case-owner-${key}">接手人或部門</label><input id="case-owner-${key}" maxlength="80" value="${E(c.owner)}" oninput="${set('owner')}">
+  <label for="case-due-${key}">回報日</label><input id="case-due-${key}" type="date" value="${E(c.due)}" oninput="${set('due')}"></div>`;
+}
+function hShow(){
+  const H=S.host,rs=H.results,sel=H.rsel,src=sel===null?null:pv(sel),fb=H.fb[sel]||{};
+  return `${CL.on?'<div class="card tape"><h2><span class="mark">發表回饋</span></h2><p class="sub">各組送出成果會自動出現在下面。</p></div>':'<div class="card tape"><h2><span class="mark">收成果</span></h2><p class="sub">各組傳來的成果代碼貼在這裡。</p><textarea class="code" id="intake" placeholder="貼上成果代碼（QF1:A…）"></textarea><button class="btn pri" onclick="intake()">收下</button></div>'}
+  <div class="card"><h2>逐題行動追蹤</h2><p class="sub">各組兩題分開記錄。請出題人直接回應，再記下現場結論、接手人與回報日。</p>
+  <button class="btn small" onclick="exportCases()">匯出 14 題行動清單（CSV）</button>
+  <table>${idx7.map(g=>{const from=pv(g);return `<tr style="${sel===g?'background:var(--yell)':''}"><td><b>第 ${g+1} 組解題</b><br><span class="sub">第 ${from+1} 組出題</span></td><td>${TR.map(({k,name})=>{const done=caseComplete(trackedCase(from,k));return `<span class="sub">${E(name)} </span><span id="case-list-${caseKey(from,k)}" class="chip ${done?'ok':'wait'}">${done?'已記錄':'待補'}</span>`}).join('<br>')}</td><td><button class="btn small" onclick="setRs(${g})">${rs[g]?'投影與記錄':'記錄'}</button></td></tr>`}).join('')}</table></div>
+  ${src!==null?`<div class="card"><h2>第 ${sel+1} 組解題（第 ${src+1} 組出題）</h2>${rs[sel]?'<button class="btn noprint" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">全螢幕</button>':'<p class="sub">成果尚未收到。</p>'} <a class="btn small noprint" href="#case-records">跳到這兩題的記錄</a></div>
+  ${rs[sel]?compareHTML(rs[sel],true):''}<div id="case-records">${TR.map(t=>caseEditor(src,t)).join('')}</div>
+  <div class="card"><h3>整組補充與講師點評</h3><label>整組補充</label><textarea maxlength="2000" oninput="setFb(${sel},'note',this.value)">${E(fb.note)}</textarea><label>講師點評</label><textarea maxlength="2000" oninput="setFb(${sel},'lect',this.value)">${E(fb.lect)}</textarea></div>`:''}
+  <div class="card"><h2>全場共識</h2><textarea maxlength="5000" oninput="S.host.consensus=this.value;save()" placeholder="記下全場共同同意的做法">${E(H.consensus)}</textarea></div>`;
+}
+function caseExportRows(){
+  return idx7.flatMap(g=>TR.map(({k,name})=>{
+    const c=trackedCase(g,k),q=caseQuestion(g,k);
+    return [g+1,nx(g)+1,name,q.actual||'',q.reporter||'',caseStatusText(c),c.conclusion||'',c.blocker||'',c.next||'',c.owner||'',c.due||'',caseComplete(c)?'已記錄':'待補'];
+  }));
+}
+function exportCases(){
+  const headers=['出題組','解題組','題目類別','題目情境','出題人','出題人回應','現場結論','卡點或失效原因','下一步','接手人或部門','回報日','紀錄狀態'];
+  const cell=value=>{let str=String(value??'');if(/^[\s\u0000-\u001f]*[=+@-]|^[\t\r\n]/.test(str))str="'"+str;return '"'+str.replace(/"/g,'""')+'"'};
+  dl('工作坊逐題行動清單.csv','\uFEFF'+[headers,...caseExportRows()].map(row=>row.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+}
+
+/* --- 備份 --- */
+function dl(name,txt,type){const u=URL.createObjectURL(new Blob([txt],{type:type||'text/plain'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function allText(){const H=S.host,R={a:'抓到痛點',b:'部分抓到',c:'沒抓到'};
+  return ['【收到的題目】',...idx7.map(g=>H.inbox[g]?'第'+(g+1)+'組｜'+(T[H.inbox[g].theme]||['?'])[0]+'｜'+({pending:'待審',approved:'通過',returned:'退回'})[H.inbox[g].status]+'\n'+TR.map(t=>scenText(H.inbox[g].qs[t.k],'〔'+t.name+'〕')).join('\n'):'第'+(g+1)+'組｜沒收到'),'',
+  '【成果與回饋】',...idx7.map(g=>{const r=H.results[g],f=H.fb[g]||{};return '第'+(g+1)+'組解題（第'+(pv(g)+1)+'組出題）：'+(r?TR.map(t=>'\n〔'+t.name+'〕\n我們想的：\n'+QL.map((x,i)=>x[0]+'：'+(r.ans[t.k][i]||'—')).join('\n')+'\nAI 補的：'+(r.ai[t.k].extra||'—')).join(''):'沒收到')+'\n出題組回饋：'+(R[f.rate]||'沒記錄')+(f.note?'｜'+f.note:'')+'\n講師點評：'+(f.lect||'—')}),'','【逐題行動追蹤】',...caseExportRows().map(row=>row.join('｜')),'','【全場共識】',H.consensus||'（沒填）'].join('\n')}
+function importAll(el){const f=el.files[0];if(!f)return;f.text().then(t=>{try{const x=JSON.parse(t);if(!x||typeof x!=='object'||!x.host)throw Error('格式不符');ask('覆蓋這台裝置目前的全部資料？',()=>{S={...fresh(),...x};save();render()})}catch(e){toast('匯入失敗：'+e.message)}})}
+function hBackup(){return `<div class="card tape"><h2><span class="mark">備份與匯出</span></h2><button class="btn pri" onclick="dl('共識營記錄.txt',allText())">匯出文字（會後整理用）</button><button class="btn" onclick="exportCases()">匯出 14 題行動清單（CSV）</button><button class="btn" onclick="dl('共識營備份.json',JSON.stringify(S,null,2),'application/json')">匯出備份檔</button><label>匯入備份檔</label><input type="file" accept=".json" onchange="importAll(this)"><p class="sub">備份檔裡有同仁姓名與各組內容，請自己保管，不要放到公開的地方。</p></div>
+<div class="card"><h2><span class="mark">承諾卡</span></h2><p>紙本承諾卡，一頁 4 張。</p><button class="btn pri" onclick="cards(1)">預覽與列印</button></div>
+<div class="card"><h2>清除這台裝置的資料</h2><button class="btn" onclick="ask('確定清掉全部資料？沒備份的就找不回來了。',()=>{S=fresh();save();render()})">全部清除</button></div>`}
+
+
+/* ============ 線上同步（Supabase） ============
+   上面 CLOUD 三個值都填了、而且網路載得到 Supabase，才會用線上同步。
+   沒填或載不到，就是原本的「代碼模式」，什麼都不影響。 */
+const CL={on:false,sb:null,pin:'',state:'',dirty:new Map(),themeDirty:false,fbDirty:new Set(),caseDirty:new Map(),hostDirty:false,hostSig:'',epoch:0,revision:0,
+  chain:Promise.resolve(true),rt:false,lastPull:0,flushT:null,retryT:null,pullT:null,poll:null,ch:null,pulling:false,repull:false,first:true,seed:false,pendingRender:false};
+const PINKEY=KEY+'-pin',CODEKEY=KEY+'-codemode';
+function cloudSet(){return !!(CLOUD.url&&CLOUD.key&&CLOUD.session)}
+function cloudReady(){if(!ONLINE_ENABLED)return false;return cloudSet()&&typeof window!=='undefined'&&!!(window.supabase&&window.supabase.createClient)}
+function clClient(){if(!CL.sb)CL.sb=window.supabase.createClient(CLOUD.url,CLOUD.key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:clTimedFetch}});return CL.sb}
+function setState(s){if(CL.state===s)return;CL.state=s;const c=$('clchip');if(c){const v=clChipVal();c.className='chip '+v[1];c.textContent=v[0]}}
+function clChipVal(){if(!cloudSet())return null;if(!ONLINE_ENABLED)return ['本機彩排','wait'];if(!CL.on)return ['連線中…','wait'];return ({ok:['已連線','ok'],sync:['同步中…','wait'],off:['離線中，先存在這台','no']})[CL.state]||['連線中…','wait']}
+function clChip(){const v=clChipVal();return v?`<span class="chip ${v[1]}" id="clchip">${v[0]}</span>`:''}
+async function clTimedFetch(input, options={}){
+  const controller=new AbortController(), source=options.signal||input?.signal;
+  const abort=()=>controller.abort();
+  if(source?.aborted)abort();else source?.addEventListener('abort',abort,{once:true});
+  const timeout=setTimeout(abort,10000);
+  try{return await fetch(input,{...options,signal:controller.signal})}
+  finally{clearTimeout(timeout);source?.removeEventListener('abort',abort)}
+}
+async function crpc(name,args){
+  const epoch=CL.epoch;
+  try{
+    const {data,error}=await clClient().rpc(name,args);
+    if(epoch!==CL.epoch)return {ok:false,err:'stale'};
+    if(error)throw error;
+    if(!data||typeof data!=='object')throw Error('回應不對');
+    if(data.ok&&name!=='wk_login')++CL.revision;
+    return data;
+  }catch(e){if(epoch!==CL.epoch)return {ok:false,err:'stale'};console.warn('[同步]',name,e&&e.message);setState('off');return {ok:false,err:'net'}}
+}
+const CLERR={net:'連不上網路，未送出的編輯保留在這台',pin:'密碼不對',locked:'密碼錯太多次，請 1 分鐘後再試',low_score:'請確認資料庫已更新到這份彩排版',no_theme:'要先選主題',incomplete:'題目還有必填欄位未完成',already:'這題已送審或通過',not_locked:'要先送出（鎖定）人腦版',note:'退回要寫補充什麼',bad_state:'這組現在的狀態不能這樣做',no_group:'找不到這一組，請主辦確認場次設定',stale:'身份已切換，請確認目前的畫面'};
+const clMsg=r=>CLERR[r.err]||('發生問題：'+r.err);
+function clAuthErr(r){if(r.err==='pin'){toast('密碼失效了，請重新選身份並輸入密碼');clStop();S.role=null;save();render();return true}if(r.err==='locked'){toast(CLERR.locked);return true}return false}
+
+/* --- 待同步的編輯跟著場次與身份保存在這台，伺服器確認後才移除 --- */
+const hostSig=()=>{const H=S.host;return JSON.stringify({themeMap:H.themeMap,slots:H.slots,reported:H.reported,consensus:H.consensus})};
+const clHasPending=()=>!!(CL.dirty.size||CL.caseDirty.size||CL.fbDirty.size||CL.hostDirty||CL.themeDirty);
+const clQueueKey=()=>KEY+'-pending-'+S.owner;
+const feedbackSig=g=>{const f=S.host.fb[g]||{};return JSON.stringify({rate:f.rate||'',note:f.note||'',lect:f.lect||''})};
+function clPersist(){
+  if(!CL.on||!S.owner)return;
+  try{
+    if(!clHasPending()){localStorage.removeItem(clQueueKey());return}
+    localStorage.setItem(clQueueKey(),JSON.stringify({fields:[...CL.dirty],cases:[...CL.caseDirty],theme:CL.themeDirty?{value:S.theme}:null,
+      feedback:[...CL.fbDirty].map(g=>[g,JSON.parse(feedbackSig(g))]),host:CL.hostDirty?JSON.parse(hostSig()):null}));
+  }catch(e){toast('瀏覽器無法保留待同步編輯，請保持頁面開啟並匯出備份')}
+}
+function clRestore(){
+  let q;try{q=JSON.parse(localStorage.getItem(clQueueKey()))}catch(e){return false}
+  if(!q)return false;
+  CL.dirty=new Map(q.fields);CL.caseDirty=new Map(q.cases);CL.fbDirty=new Set((q.feedback||[]).map(([g])=>g));
+  for(const {c,f,k,v} of CL.dirty.values()){const fields=S[c]?.[f];if(fields)fields[k]=v}
+  for(const entry of CL.caseDirty.values())applyCaseEntry(entry);
+  for(const [g,f] of q.feedback||[])S.host.fb[g]=f;
+  CL.themeDirty=!!q.theme;if(q.theme)S.theme=q.theme.value;
+  CL.hostDirty=!!q.host;if(q.host)Object.assign(S.host,q.host);
+  return clHasPending();
+}
+function clMark(c,f,k,v){if(CL.on&&S.role==='group'){CL.dirty.set(c+'|'+f+'|'+k,{c,f,k:String(k),v:String(v??'')});clChanged()}}
+function clTheme(){if(CL.on&&S.role==='group'){CL.themeDirty=true;clChanged()}}
+function clFb(g){if(CL.on&&S.role==='host'){CL.fbDirty.add(g);clChanged()}}
+function clMarkCase(entry){if(CL.on&&S.role==='host'){CL.caseDirty.set(caseKey(entry.g,entry.k)+'|'+entry.field,entry);clChanged()}}
+function clAfterSave(){if(CL.on&&S.role==='host'&&hostSig()!==CL.hostSig){CL.hostDirty=true;clChanged()}}
+function clChanged(){clPersist();clSched()}
+function clSched(){clearTimeout(CL.flushT);CL.flushT=setTimeout(()=>clFlush(),800);if(navigator.onLine!==false&&CL.state!=='off')setState('sync')}
+function clRetry(){clearTimeout(CL.retryT);CL.retryT=setTimeout(()=>clFlush(),4000)}
+function clFlush(){const epoch=CL.epoch;const run=()=>clDoFlush(epoch);CL.chain=CL.chain.then(run,run);return CL.chain}
+async function clDoFlush(epoch){
+  if(!CL.on||epoch!==CL.epoch)return false;
+  let wrote=false;
+  for(let round=0;round<6&&clHasPending();round++){
+    let request;
+    if(S.role==='group'){
+      const batch=[...CL.dirty].slice(0,50),th=CL.themeDirty,theme=S.theme;
+      request=['wk_group_save',{p_g:S.g,p_sets:batch.map(([,v])=>v),p_theme:theme,p_set_theme:th},r=>{
+        for(const [k,v] of batch)if(CL.dirty.get(k)===v)CL.dirty.delete(k);
+        if(th&&S.theme===theme)CL.themeDirty=false;
+        if(r.skipped){toast('部分欄位未同步，請確認題目是否已送審或答案已鎖定');clSoon()}
+      }];
+    }else if(CL.caseDirty.size){
+      const batch=[...CL.caseDirty], patch={};
+      for(const [,entry] of batch){const key=caseKey(entry.g,entry.k);(patch[key]??={})[entry.field]=entry.value}
+      request=['wk_host_state',{p_state:{case_patch:patch}},()=>{for(const [key,value] of batch)if(CL.caseDirty.get(key)===value)CL.caseDirty.delete(key)}];
+    }else if(CL.hostDirty){
+      const sig=hostSig();
+      request=['wk_host_state',{p_state:JSON.parse(sig)},()=>{CL.hostSig=sig;CL.hostDirty=hostSig()!==sig}];
+    }else{
+      const g=CL.fbDirty.values().next().value,sig=feedbackSig(g),f=JSON.parse(sig);
+      request=['wk_host_feedback',{p_g:g,p_rate:f.rate,p_note:f.note,p_lect:f.lect},()=>{if(feedbackSig(g)===sig)CL.fbDirty.delete(g)}];
+    }
+    const [name,args,ack]=request;
+    const r=await crpc(name,{p_session:CLOUD.session,p_pin:CL.pin,...args});
+    if(epoch!==CL.epoch)return false;
+    if(!r.ok){if(!clAuthErr(r)){if(r.err!=='net')toast(clMsg(r));clRetry()}return false}
+    ack(r);clPersist();wrote=true;
+  }
+  if(clHasPending()){clSched();return false}
+  if(wrote)setState('ok');
+  return navigator.onLine!==false;
+}
+
+/* --- 從雲端抓最新資料 --- */
+function clSoon(){clearTimeout(CL.pullT);CL.pullT=setTimeout(()=>clPull(),300)}
+async function clPull(){
+  if(!CL.on)return;if(CL.pulling){CL.repull=true;return}CL.pulling=true;
+  const epoch=CL.epoch, revision=CL.revision;
+  try{
+    const sb=clClient(),sid=CLOUD.session,host=S.role==='host';
+    const [gr,fb,hs]=await Promise.all([sb.from('wk_group').select('*').eq('session_id',sid),
+      host?sb.from('wk_feedback').select('*').eq('session_id',sid):Promise.resolve({data:[]}),
+      host?sb.from('wk_host').select('state').eq('session_id',sid):Promise.resolve({data:[]})]);
+    if(epoch!==CL.epoch)return;
+    if(revision!==CL.revision){CL.repull=true;return}
+    for(const x of [gr,fb,hs])if(x.error)throw x.error;
+    const rows={};(gr.data||[]).forEach(r=>rows[r.g]=r);
+    const before=JSON.stringify(S);
+    if(S.role==='group')clApplyGroup(rows);else if(host)clApplyHost(rows,fb.data||[],hs.data||[]);
+    CL.first=false;CL.seed=false;
+    if(JSON.stringify(S)!==before){save();softRender()}
+    if(clHasPending())clChanged();else setState('ok');
+  }catch(e){if(epoch===CL.epoch){console.warn('[同步] 讀取失敗',e&&e.message);setState('off')}}
+  finally{if(epoch===CL.epoch){CL.pulling=false;if(CL.repull){CL.repull=false;clSoon()}}}
+}
+function clApplyGroup(rows){
+  const me=rows[S.g],src=rows[pv(S.g)];if(!me)return;
+  const take=(c,f,k,sv,lv,set)=>{const key=c+'|'+f+'|'+k;if(CL.dirty.has(key))return;sv=sv==null?'':String(sv);lv=lv==null?'':String(lv);
+    if(CL.seed&&sv===''&&lv!==''){CL.dirty.set(key,{c,f,k:String(k),v:lv});return}set(sv)};
+  TR.forEach(({k:f})=>{
+    const sq=(me.q||{})[f]||{},sa=(me.ans||{})[f]||[],si=(me.ai||{})[f]||{};
+    F.forEach(([k])=>take('q',f,k,sq[k],S.q[f][k],v=>{S.q[f][k]=v}));
+    for(let i=0;i<QL.length;i++)take('ans',f,i,sa[i],S.ans[f][i],v=>{S.ans[f][i]=v});
+    ['prompt','reply','extra'].forEach(k=>take('ai',f,k,si[k],S.ai[f][k],v=>{S.ai[f][k]=v}));
+  });
+  if(!CL.themeDirty){if(CL.seed&&me.theme==null&&S.theme!=null)CL.themeDirty=true;else S.theme=me.theme==null?null:me.theme}
+  const prevStatus=S.status,hadPack=!!S.pack;
+  S.status=me.status;S.returnNote=me.return_note||'';S.locked=!!me.locked;S.lockedAt=me.locked_at?Date.parse(me.locked_at):0;
+  S.sentA=!!me.result_sent;S.submittedAt=me.submitted_at?Date.parse(me.submitted_at):0;
+  S.pack=src&&src.status==='approved'?{from:pv(S.g),to:S.g,theme:src.theme,qs:src.q||{sh:{},ns:{}},at:Date.parse(src.updated_at)||0}:null;
+  if(!CL.first){
+    if(!hadPack&&S.pack){toast('收到第 '+(pv(S.g)+1)+' 組的題目了');if(S.step<3)S.step=3}
+    if(prevStatus!=='returned'&&S.status==='returned'){toast('題目被退回，請補充後重新送審');S.step=1}
+    else if(prevStatus!=='approved'&&S.status==='approved')toast('主辦通過你們的題目了');
+  }
+}
+function clApplyHost(rows,fbs,hs){
+  const H=S.host,ib={},rs={};
+  idx7.forEach(g=>{const r=rows[g];if(!r)return;
+    if(r.status!=='draft')ib[g]={theme:r.theme,qs:r.q||{sh:{},ns:{}},at:Date.parse(r.submitted_at||r.updated_at)||0,status:r.status==='submitted'?'pending':r.status,note:r.return_note||''};
+    if(r.result_sent){const s=rows[pv(g)]||{};rs[g]={src:pv(g),theme:s.theme,qs:s.q||{sh:{},ns:{}},ans:r.ans,ai:r.ai,at:Date.parse(r.updated_at)||0}}});
+  if(!CL.first)idx7.forEach(g=>{
+    if(ib[g]&&ib[g].status==='pending'&&!(H.inbox[g]&&H.inbox[g].status==='pending'))toast('第 '+(g+1)+' 組送審了');
+    if(rs[g]&&!H.results[g])toast('收到第 '+(g+1)+' 組的成果')});
+  H.inbox=ib;H.results=rs;
+  fbs.forEach(f=>{if(!CL.fbDirty.has(f.g))H.fb[f.g]={rate:f.rate||'',note:f.note||'',lect:f.lect||''}});
+  const st=(hs[0]&&hs[0].state)||{};
+  H.cases={...(st.cases||{})};
+  for(const entry of CL.caseDirty.values())applyCaseEntry(entry);
+  if(!CL.hostDirty){
+    if(CL.seed&&!['themeMap','slots','reported','consensus'].some(k=>k in st))CL.hostDirty=true;
+    else{['themeMap','slots','reported','consensus'].forEach(k=>{if(st[k]!==undefined)H[k]=st[k]});CL.hostSig=hostSig()}}
+}
+
+/* --- 畫面更新：正在打字時先不重畫，離開輸入框再畫 --- */
+function typing(){const a=document.activeElement;return !!(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName))}
+function softRender(){if(S.view==='cards'||!S.role)return;if(typing()){CL.pendingRender=true;return}const y=window.scrollY||0;render();window.scrollTo(0,y)}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(CL.pendingRender&&!typing()){CL.pendingRender=false;softRender()}},60));
+
+/* --- 開始 / 停止同步 --- */
+function clStart(){
+  CL.on=true;CL.first=true;CL.rt=false;CL.hostSig=hostSig();const restored=clRestore();setState(restored?'sync':'');if(restored)softRender();
+  const sb=clClient(), epoch=CL.epoch;
+  try{CL.ch=sb.channel('wk-'+CLOUD.session)
+    .on('postgres_changes',{event:'*',schema:'public',table:'wk_group',filter:'session_id=eq.'+CLOUD.session},clSoon)
+    .on('postgres_changes',{event:'*',schema:'public',table:'wk_feedback',filter:'session_id=eq.'+CLOUD.session},clSoon)
+    .on('postgres_changes',{event:'*',schema:'public',table:'wk_host',filter:'session_id=eq.'+CLOUD.session},clSoon)
+    .subscribe(st=>{if(epoch!==CL.epoch)return;if(st==='SUBSCRIBED'){CL.rt=true;clSoon()}else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED')CL.rt=false})}catch(e){CL.rt=false;console.warn('[同步] 即時通道失敗，改用定時更新',e)}
+  /* 即時通道正常：每 15 秒補抓一次；不正常：每 5 秒抓一次 */
+  CL.lastPull=0;clearInterval(CL.poll);CL.poll=setInterval(()=>{if(!CL.rt||Date.now()-CL.lastPull>15000){CL.lastPull=Date.now();clFlush();clPull()}},5000);
+  clPull();
+}
+function clStop(){CL.on=false;clearInterval(CL.poll);clearTimeout(CL.flushT);clearTimeout(CL.retryT);clearTimeout(CL.pullT);
+  try{if(CL.ch&&CL.sb)CL.sb.removeChannel(CL.ch)}catch(e){}CL.ch=null;++CL.epoch;CL.chain=Promise.resolve(true);CL.pulling=false;CL.repull=false;CL.dirty.clear();CL.caseDirty.clear();CL.fbDirty.clear();CL.themeDirty=false;CL.hostDirty=false;CL.hostSig='';CL.state='';
+  try{localStorage.removeItem(PINKEY)}catch(e){}}
+async function clRefresh(){await clFlush();await clPull()}
+window.addEventListener('online',()=>{if(CL.on)clRefresh()});
+window.addEventListener('offline',()=>{if(CL.on)setState('off')});
+document.addEventListener('visibilitychange',()=>{if(CL.on&&document.visibilityState==='visible')clRefresh()});
+
+/* --- 選身份後輸入密碼 --- */
+function askPin(r,g){
+  const old=document.getElementById('ask');if(old)old.remove();
+  const o=document.createElement('div');o.id='ask';o.className='ask';
+  const who=r==='host'?'主辦':'第 '+(g+1)+' 組';
+  o.innerHTML='<div class="card" style="max-width:440px;width:100%;margin:0"><h2 style="margin-top:0"><span class="mark">'+E(who)+'</span></h2><p class="sub">請輸入'+E(who)+'的密碼（桌卡上的數字）</p>'
+    +'<input id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="font-size:24px;letter-spacing:.3em;text-align:center">'
+    +'<p id="pinMsg" style="color:var(--red);min-height:1.7em;margin:8px 0"></p><button class="btn pri" id="pinY">進入</button><button class="btn" id="pinN">取消</button>'
+    +'<p id="pinCode" class="hide"></p></div>';
+  document.body.appendChild(o);
+  const inp=document.getElementById('pinIn'),msg=document.getElementById('pinMsg');setTimeout(()=>inp.focus(),50);
+  const go=async()=>{const pin=inp.value.trim();if(!/^[0-9]{4,8}$/.test(pin)){msg.textContent='密碼是 4～8 位數字';return}
+    msg.textContent='確認中…';document.getElementById('pinY').disabled=true;
+    const res=await crpc('wk_login',{p_session:CLOUD.session,p_g:r==='host'?-1:g,p_pin:pin});
+    document.getElementById('pinY').disabled=false;
+    if(!res.ok){msg.textContent=res.err==='pin'?'密碼不對，請再看一次桌卡':res.err==='net'?'連不上同步服務，請確認網路後再按一次':CLERR[res.err]||clMsg(res);if(res.err==='net')document.getElementById('pinCode').classList.remove('hide');return}
+    o.remove();clLogin(r,g,pin)};
+  document.getElementById('pinY').onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+  document.getElementById('pinN').onclick=()=>o.remove();
+  
+}
+function clLogin(r,g,pin){
+  const owner=CLOUD.session+':'+r+':'+g;
+  if(S.owner!==owner){const f=fresh();f.host.names=S.host.names;f.host.nameDrawn=S.host.nameDrawn;S=f;CL.seed=false}else CL.seed=true;
+  S.owner=owner;S.role=r;S.g=g;CL.pin=pin;
+  try{localStorage.setItem(PINKEY,JSON.stringify({owner,pin}))}catch(e){}
+  save();render();clStart();
+}
+function useCodeMode(on){try{if(on)localStorage.setItem(CODEKEY,'1');else localStorage.removeItem(CODEKEY)}catch(e){}clStop()}
+function codeModeSwitch(){ask('這台改用「代碼模式」？之後要靠複製代碼傳資料。等網路好了，可以在選身份頁改回線上同步。',()=>{useCodeMode(true);render();toast('已改用代碼模式')})}
+function cloudModeSwitch(){useCodeMode(false);S.role=null;save();render();toast('已改回線上同步，請重新選身份')}
+function cloudBoot(){
+  try{localStorage.removeItem(CODEKEY)}catch(e){}
+  if(!cloudReady()||!S.role)return;
+  let p=null;try{p=JSON.parse(localStorage.getItem(PINKEY))}catch(e){}
+  const owner=CLOUD.session+':'+S.role+':'+S.g;
+  if(p&&p.owner===owner&&S.owner===owner){CL.pin=p.pin;CL.seed=false;clStart()}else{S.role=null;save()}
+}
+
+/* ============ 起動 ============ */
+S.view=null;
+cloudBoot();
+render();
+</script>
+</body>
+</html>
