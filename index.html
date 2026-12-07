@@ -292,14 +292,14 @@ function gStep3(){
 }
 /* --- 4 AI 對比 --- */
 function setAI(f,v){S.ai[S.tab][f]=v;save();clMark('ai',S.tab,f,v)}
-function copyThoughts(){const p=S.pack;const t=TR.map(x=>'【'+x.name+'】\n'+scenText(p.qs[x.k])+'\n\n我們組的想法：\n'+QL.map((y,i)=>y[0]+'：'+(S.ans[x.k][i]||'（沒寫）')).join('\n')).join('\n\n');
+function copyThoughts(){const p=S.pack;const t=TR.map(x=>'【'+x.name+'】\n'+scenText(p.qs[x.k])+'\n\n我們組的想法：\n'+QL.map((y,i)=>y[0]+'：'+(S.ans[x.k][i]||'（沒寫）')).join('\n')).join('\n\n')+'\n\n【請照這個格式回答】\n請分兩段回答，第一段標【生輔課現場】，第二段標【非生輔課現場】。\n每段都分成：\n一、你的建議（800 字以內）\n二、我們沒想到的地方（列 3 點）';
   const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('已複製題目與我們的想法'),()=>toast(ok?'已複製':'複製失敗'));else toast(ok?'已複製題目與我們的想法':'複製失敗')}
 function gStep4(){
   const ai=S.ai[S.tab];
   return `<div class="card tape"><h2><span class="mark">AI 對比</span></h2><p class="sub">想法已鎖定。現在換你們自己的 AI 上場：怎麼問、問什麼，由你們決定。再把 AI 多想到的整理出來，讓大家看見 AI 幫了什麼。</p>
   <div class="note wait">貼給 AI 的內容，不要出現可以認出住民或同仁的資訊。</div>
-  <button class="btn" onclick="copyThoughts()">複製題目與我們的想法（要貼給 AI 時用）</button></div>
+  <button class="btn" onclick="copyThoughts()">複製題目與我們的想法（要貼給 AI 時用）</button><p class="sub" style="margin:8px 0 0">複製的內容最後已附上「回覆格式」。貼給 AI 前，在最上面加上你們想問的話。AI 回覆後：「一、你的建議」貼到「AI 的回答」，「二、我們沒想到的地方」挑 2～3 點貼到「AI 幫我們多想到的重點」。</p></div>
   <div class="tabs">${TR.map(t=>`<button class="tab ${S.tab===t.k?'on':''}" onclick="setTab('${t.k}')">${t.name}</button>`).join('')}</div>
   <div class="card"><label style="margin-top:0">我們是怎麼問 AI 的</label><textarea maxlength="2000" oninput="setAI('prompt',this.value)" placeholder="把你們問 AI 的話貼在這裡">${E(ai.prompt)}</textarea>
   <label>AI 的回答（最多 2000 字，較長請摘錄）</label><textarea style="min-height:160px" maxlength="2000" oninput="setAI('reply',this.value)">${E(ai.reply)}</textarea>
