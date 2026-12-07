@@ -95,7 +95,7 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:700;color:var(--ink2)}
 <script>
 'use strict';
 /* ============ 基本資料 ============ */
-const KEY='qf-wk-2026-v2';
+const KEY='qf-wk-2026-v2-r2';
 /* ===== 線上同步設定：三個都填才會連線，空白就是代碼模式 =====
    url：Supabase 的 Project URL；key：anon（publishable）key，不能放 service_role；session：場次代號，要跟 SQL 建的一樣 */
 const CLOUD={url:'https://dssdzmzxhdabprjochqk.supabase.co',key:'sb_publishable_S2AMU1p6HMRJoQ0QwttAKQ_phMOuh89',session:'rehearsal'};
@@ -209,7 +209,7 @@ function setRole(r,g){if(cloudReady()){askPin(r,g);return}toast('連不上同步
 function switchRole(){ask('要換身份嗎？資料還是會留在這台裝置。',()=>{clStop();S.role=null;save();render()})}
 
 /* ============ 組別端 ============ */
-const STEPS=[[1,'出題'],[2,'送審'],[3,'解題'],[4,'AI 對比'],[5,'送出成果'],[6,'展示'],[7,'承諾卡']];
+const STEPS=[[1,'出題'],[2,'送審'],[3,'解題'],[4,'AI 對比'],[5,'送出成果'],[6,'展示']];
 function qPass(){return S.theme!==null&&TR.every(({k})=>questionMissing(S.q[k]).length===0)}
 function canStep(n){switch(n){case 1:return true;case 2:return qPass()||S.status!=='draft';case 3:return !!S.pack;case 4:case 5:case 6:return S.locked;default:return true}}
 function stepDone(n){switch(n){case 1:return S.status==='submitted'||S.status==='approved';case 2:return !!S.pack;case 3:return S.locked;case 4:return !!(S.ai.sh.reply&&S.ai.ns.reply);case 5:return S.sentA;default:return false}}
@@ -217,6 +217,7 @@ const LOCKMSG={2:'兩題都要填完必填欄位並選好主題，才能送審',
 function goStep(n){if(!canStep(n)){toast(LOCKMSG[n]||'還不能到這一步');return}S.step=n;save();render()}
 function setTab(k){S.tab=k;save();render()}
 function groupView(){
+  if(S.step>6)S.step=6;if(S.step>=3&&!S.pack)S.step=2;if(S.step>=4&&!S.locked)S.step=3;
   const bar=`<div class="steps noprint">${STEPS.map(([n,t])=>`<div class="st ${S.step===n?'on':''} ${stepDone(n)&&S.step!==n?'done':''} ${canStep(n)?'':'lock'}" onclick="goStep(${n})"><span class="n">${stepDone(n)?'✓':n}</span><span class="t">${t}</span></div>`).join('')}</div>`;
   return bar+[null,gStep1,gStep2,gStep3,gStep4,gStep5,gStep6,gStep7][S.step]();
 }
@@ -306,9 +307,11 @@ function gStep4(){
   <div class="bottom noprint"><button class="btn pri" onclick="goStep(5)">下一步：送出成果</button></div>`;
 }
 /* --- 5 送出成果 --- */
-async function makeResult(){if(CL.on){if(!await clFlush()){toast(CLERR.net);return}const r=await crpc('wk_group_send_result',{p_session:CLOUD.session,p_g:S.g,p_pin:CL.pin});if(!r.ok){if(!clAuthErr(r))toast(clMsg(r));return}toast('送出了，主辦那邊會自動收到')}S.sentA=true;save();render()}
+const AIF=[['prompt','我們是怎麼問 AI 的'],['reply','AI 的回答'],['extra','AI 幫我們多想到的重點']];
+function aiMissing(){return TR.flatMap(({k,name})=>AIF.filter(([f])=>len(S.ai[k][f])<2).map(([,t])=>name+'｜'+t))}
+async function makeResult(){const miss=aiMissing();if(miss.length){toast('AI 對比還沒寫完：'+miss[0]+(miss.length>1?' 等 '+miss.length+' 格':''));return}if(CL.on){if(!await clFlush()){toast(CLERR.net);return}const r=await crpc('wk_group_send_result',{p_session:CLOUD.session,p_g:S.g,p_pin:CL.pin});if(!r.ok){if(!clAuthErr(r))toast(clMsg(r));return}toast('送出了，主辦那邊會自動收到')}S.sentA=true;save();render()}
 function gStep5(){return gStep5Cloud()}
-function gStep5Cloud(){return `<div class="card tape"><h2><span class="mark">送出成果</span></h2>${S.sentA?'<div class="note ok"><b>已送出。</b>主辦那邊已經收到，發表時可以直接投影。之後再改 AI 對比的內容，也會自動更新。</div>':'<p>報告要用的內容都在這了。按下去就送到主辦那邊，發表時主辦可以直接投影。</p><button class="btn pri" onclick="makeResult()">送出成果</button>'}</div>
+function gStep5Cloud(){return `<div class="card tape"><h2><span class="mark">送出成果</span></h2>${S.sentA?'<div class="note ok"><b>已送出。</b>主辦那邊已經收到，發表時可以直接投影。之後再改 AI 對比的內容，也會自動更新。</div>':(aiMissing().length?'<div class="note no"><b>AI 對比還沒寫完</b>，兩個分頁的 3 格都要填，才能送出：<br>'+aiMissing().map(E).join('、')+'</div><button class="btn" onclick="goStep(4)">回 AI 對比</button>':'<p>報告要用的內容都在這了。按下去就送到主辦那邊，發表時主辦可以直接投影。</p><button class="btn pri" onclick="makeResult()">送出成果</button>')}</div>
   <div class="card soft"><b>主辦那邊投影不了時</b>：下一步「展示」可以直接用這台裝置全螢幕報告。</div>
   <div class="bottom noprint"><button class="btn pri" onclick="goStep(6)">下一步：展示</button></div>`;return gStep5Cloud()}
 function gStep5Code(){
@@ -333,7 +336,7 @@ function render2(){if(S.view==='cards')renderCards();else render()}
 function closeCards(){S.view=null;render()}
 
 /* ============ 主辦端 ============ */
-const HT=[['agenda','議程計時'],['draw','抽籤'],['review','收題審題'],['show','發表回饋'],['backup','備份與承諾卡']];
+const HT=[['agenda','議程計時'],['draw','抽籤'],['review','收題審題'],['show','發表回饋'],['backup','備份與匯出']];
 function hostTab(t){S.host.tab=t;save();render()}
 function hostView(){return `<div class="steps noprint">${HT.map(([k,t])=>`<div class="st ${S.host.tab===k?'on':''}" onclick="hostTab('${k}')"><span class="n">${HT.findIndex(x=>x[0]===k)+1}</span><span class="t">${t}</span></div>`).join('')}</div>`+({agenda:hAgenda,draw:hDraw,review:hReview,show:hShow,backup:hBackup})[S.host.tab]()}
 /* --- 議程計時 --- */
@@ -378,9 +381,12 @@ function intake(){const r=parse($('intake').value);if(r.err){toast(r.err);return
   else if(r.type==='A'){S.host.results[r.g]={...r.data,at:Date.now()};S.host.rsel=r.g;toast('收到第 '+(r.g+1)+' 組的成果');}
   else{toast('這不是組別傳來的代碼');return}
   save();render()}
+async function hostReopen(g,what){const label={answers:'解鎖第 '+(g+1)+' 組的解題？他們可以再修改 16 格，改好要重新鎖定、重新送出成果。',result:'退回第 '+(g+1)+' 組的成果？他們可以再改 AI 對比，改好重新送出。'}[what];
+  ask(label,async()=>{const r=await crpc('wk_host_reopen',{p_session:CLOUD.session,p_pin:CL.pin,p_g:g,p_what:what,p_note:''});if(!r.ok){if(!clAuthErr(r))toast(clMsg(r));return}toast(what==='answers'?'已解鎖，第 '+(g+1)+' 組可以再修改':'已退回成果，第 '+(g+1)+' 組可以再修改');clPull()})}
+function reopenBar(g){const lk=(S.host.lock||{})[g];if(!CL.on||(!lk&&!S.host.results[g]))return '';return `<div class="card soft noprint"><b>第 ${g+1} 組按錯了要改？</b><br>${S.host.results[g]?`<button class="btn small" onclick="hostReopen(${g},'result')">退回成果（改 AI 對比）</button>`:''}${lk?`<button class="btn small" onclick="hostReopen(${g},'answers')">解鎖解題（改 16 格）</button>`:''}</div>`}
 async function approve(g){if(CL.on){const r=await crpc('wk_host_review',{p_session:CLOUD.session,p_pin:CL.pin,p_g:g,p_action:'approve',p_note:''});if(!r.ok){if(!clAuthErr(r))toast(clMsg(r));return}toast('通過，第 '+(nx(g)+1)+' 組會自動收到題目')}S.host.inbox[g].status='approved';S.host.inbox[g].note='';save();render();if(CL.on)clPull()}
 async function retGroup(g){const n=($('note'+g)||{}).value||'';if(!n.trim()){toast('請寫下要補充的地方');return}
-  if(CL.on){const r=await crpc('wk_host_review',{p_session:CLOUD.session,p_pin:CL.pin,p_g:g,p_action:'return',p_note:n.trim()});if(!r.ok){if(!clAuthErr(r))toast(clMsg(r));return}toast('已退回，第 '+(g+1)+' 組會自動看到留言')}S.host.inbox[g].status='returned';S.host.inbox[g].note=n.trim();save();render();if(CL.on)clPull()}
+  if(CL.on){const wasOk=S.host.inbox[g]&&S.host.inbox[g].status==='approved';const r=wasOk?await crpc('wk_host_reopen',{p_session:CLOUD.session,p_pin:CL.pin,p_g:g,p_what:'question',p_note:n.trim()}):await crpc('wk_host_review',{p_session:CLOUD.session,p_pin:CL.pin,p_g:g,p_action:'return',p_note:n.trim()});if(!r.ok){if(!clAuthErr(r))toast(clMsg(r));return}toast('已退回，第 '+(g+1)+' 組會自動看到留言')}S.host.inbox[g].status='returned';S.host.inbox[g].note=n.trim();save();render();if(CL.on)clPull()}
 function selGroup(g){S.host.sel=g;save();render()}
 function hReview(){
   const H=S.host,ib=H.inbox;const sel=H.sel!==null&&ib[H.sel]?H.sel:null;
@@ -390,7 +396,7 @@ function hReview(){
   <div class="card"><h2><span class="mark">七組進度</span></h2><table>${idx7.map(g=>{const x=ib[g];const s=x?st[x.status]:[CL.on?'還沒送審':'還沒收到',''];return `<tr style="${sel===g?'background:var(--yell)':''}"><td><b>第${g+1}組</b></td><td>${x?E((T[x.theme]||['?'])[0]):''}</td><td><span class="chip ${s[1]}">${s[0]}</span></td><td>${x?`<button class="btn small" onclick="selGroup(${g})">看</button>`:''}</td></tr>`}).join('')}</table></div>
   ${sel!==null?`<div class="card"><h2>第 ${sel+1} 組的題目</h2><p class="sub">主題：${E((T[ib[sel].theme]||['?'])[0])}</p>${TR.map(t=>`<h3>${t.name}</h3>${scenHTML(ib[sel].qs[t.k])}`).join('')}
   <div style="margin-top:14px"><button class="btn grn" onclick="approve(${sel})">通過</button></div><label>要退回的話，請寫要補充什麼</label><textarea id="note${sel}" maxlength="2000" placeholder="例如：請補上車隊端的時間限制，以及先前試過的做法">${E(ib[sel].note)}</textarea><button class="btn" onclick="retGroup(${sel})">退回請補充</button>
-  ${ib[sel].status==='approved'?(CL.on?`<div class="note ok"><b>通過了。</b>已自動送給第 ${nx(sel)+1} 組。</div>`:`<div class="note ok"><b>通過了。</b>這是要傳給第 ${nx(sel)+1} 組（解題組）的代碼：</div>${codeBox('pk'+sel,packCode(sel))}`):''}
+  ${ib[sel].status==='approved'?(CL.on?`<div class="note ok"><b>通過了。</b>已自動送給第 ${nx(sel)+1} 組。要收回修改的話，在上面寫要補充什麼，再按「退回請補充」（第 ${nx(sel)+1} 組還沒開始寫才能退）。</div>`:`<div class="note ok"><b>通過了。</b>這是要傳給第 ${nx(sel)+1} 組（解題組）的代碼：</div>${codeBox('pk'+sel,packCode(sel))}`):''}
   ${ib[sel].status==='returned'?(CL.on?`<div class="note no"><b>已退回。</b>第 ${sel+1} 組會自動看到留言，改好會再送審。</div>`:`<div class="note no"><b>已退回。</b>把這段代碼傳給第 ${sel+1} 組：</div>${codeBox('rt'+sel,mk('R',sel,{g:sel,note:ib[sel].note}))}`):''}</div>`:''}`}
 /* --- 發表回饋 --- */
 function setRs(g){S.host.rsel=g;save();render()}
@@ -425,7 +431,7 @@ function hShow(){
   <div class="card"><h2>逐題行動追蹤</h2><p class="sub">各組兩題分開記錄。請出題人直接回應，再記下現場結論、接手人與回報日。</p>
   <button class="btn small" onclick="exportCases()">匯出 14 題行動清單（CSV）</button>
   <table>${idx7.map(g=>{const from=pv(g);return `<tr style="${sel===g?'background:var(--yell)':''}"><td><b>第 ${g+1} 組解題</b><br><span class="sub">第 ${from+1} 組出題</span></td><td>${TR.map(({k,name})=>{const done=caseComplete(trackedCase(from,k));return `<span class="sub">${E(name)} </span><span id="case-list-${caseKey(from,k)}" class="chip ${done?'ok':'wait'}">${done?'已記錄':'待補'}</span>`}).join('<br>')}</td><td><button class="btn small" onclick="setRs(${g})">${rs[g]?'投影與記錄':'記錄'}</button></td></tr>`}).join('')}</table></div>
-  ${src!==null?`<div class="card"><h2>第 ${sel+1} 組解題（第 ${src+1} 組出題）</h2>${rs[sel]?'<button class="btn noprint" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">全螢幕</button>':'<p class="sub">成果尚未收到。</p>'} <a class="btn small noprint" href="#case-records">跳到這兩題的記錄</a></div>
+  ${src!==null?`<div class="card"><h2>第 ${sel+1} 組解題（第 ${src+1} 組出題）</h2>${rs[sel]?'<button class="btn noprint" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">全螢幕</button>':'<p class="sub">成果尚未收到。</p>'} <a class="btn small noprint" href="#case-records">跳到這兩題的記錄</a></div>${reopenBar(sel)}
   ${rs[sel]?compareHTML(rs[sel],true):''}<div id="case-records">${TR.map(t=>caseEditor(src,t)).join('')}</div>
   <div class="card"><h3>整組補充與講師點評</h3><label>整組補充</label><textarea maxlength="2000" oninput="setFb(${sel},'note',this.value)">${E(fb.note)}</textarea><label>講師點評</label><textarea maxlength="2000" oninput="setFb(${sel},'lect',this.value)">${E(fb.lect)}</textarea></div>`:''}
   <div class="card"><h2>全場共識</h2><textarea maxlength="5000" oninput="S.host.consensus=this.value;save()" placeholder="記下全場共同同意的做法">${E(H.consensus)}</textarea></div>`;
@@ -449,7 +455,6 @@ function allText(){const H=S.host,R={a:'抓到痛點',b:'部分抓到',c:'沒抓
   '【成果與回饋】',...idx7.map(g=>{const r=H.results[g],f=H.fb[g]||{};return '第'+(g+1)+'組解題（第'+(pv(g)+1)+'組出題）：'+(r?TR.map(t=>'\n〔'+t.name+'〕\n我們想的：\n'+QL.map((x,i)=>x[0]+'：'+(r.ans[t.k][i]||'—')).join('\n')+'\nAI 補的：'+(r.ai[t.k].extra||'—')).join(''):'沒收到')+'\n出題組回饋：'+(R[f.rate]||'沒記錄')+(f.note?'｜'+f.note:'')+'\n講師點評：'+(f.lect||'—')}),'','【逐題行動追蹤】',...caseExportRows().map(row=>row.join('｜')),'','【全場共識】',H.consensus||'（沒填）'].join('\n')}
 function importAll(el){const f=el.files[0];if(!f)return;f.text().then(t=>{try{const x=JSON.parse(t);if(!x||typeof x!=='object'||!x.host)throw Error('格式不符');ask('覆蓋這台裝置目前的全部資料？',()=>{S={...fresh(),...x};save();render()})}catch(e){toast('匯入失敗：'+e.message)}})}
 function hBackup(){return `<div class="card tape"><h2><span class="mark">備份與匯出</span></h2><button class="btn pri" onclick="dl('共識營記錄.txt',allText())">匯出文字（會後整理用）</button><button class="btn" onclick="exportCases()">匯出 14 題行動清單（CSV）</button><button class="btn" onclick="dl('共識營備份.json',JSON.stringify(S,null,2),'application/json')">匯出備份檔</button><label>匯入備份檔</label><input type="file" accept=".json" onchange="importAll(this)"><p class="sub">備份檔裡有同仁姓名與各組內容，請自己保管，不要放到公開的地方。</p></div>
-<div class="card"><h2><span class="mark">承諾卡</span></h2><p>紙本承諾卡，一頁 4 張。</p><button class="btn pri" onclick="cards(1)">預覽與列印</button></div>
 <div class="card"><h2>清除這台裝置的資料</h2><button class="btn" onclick="ask('確定清掉全部資料？沒備份的就找不回來了。',()=>{S=fresh();save();render()})">全部清除</button></div>`}
 
 
@@ -484,7 +489,7 @@ async function crpc(name,args){
     return data;
   }catch(e){if(epoch!==CL.epoch)return {ok:false,err:'stale'};console.warn('[同步]',name,e&&e.message);setState('off');return {ok:false,err:'net'}}
 }
-const CLERR={net:'連不上網路，未送出的編輯保留在這台',pin:'密碼不對',locked:'密碼錯太多次，請 1 分鐘後再試',low_score:'請確認資料庫已更新到這份彩排版',no_theme:'要先選主題',incomplete:'題目還有必填欄位未完成',already:'這題已送審或通過',not_locked:'要先送出（鎖定）人腦版',note:'退回要寫補充什麼',bad_state:'這組現在的狀態不能這樣做',no_group:'找不到這一組，請主辦確認場次設定',stale:'身份已切換，請確認目前的畫面'};
+const CLERR={net:'連不上網路，未送出的編輯保留在這台',pin:'密碼不對',locked:'密碼錯太多次，請 1 分鐘後再試',low_score:'請確認資料庫已更新到這份彩排版',no_theme:'要先選主題',incomplete:'題目還有必填欄位未完成',already:'這題已送審或通過',not_locked:'要先送出（鎖定）人腦版',note:'退回要寫補充什麼',bad_state:'這組現在的狀態不能這樣做',no_group:'找不到這一組，請主辦確認場次設定',stale:'身份已切換，請確認目前的畫面',started:'下一組已經開始解這題，不能退回',ai_incomplete:'AI 對比兩個分頁的 3 格都要填',bad_input:'資料格式不對'};
 const clMsg=r=>CLERR[r.err]||('發生問題：'+r.err);
 function clAuthErr(r){if(r.err==='pin'){toast('密碼失效了，請重新選身份並輸入密碼');clStop();S.role=null;save();render();return true}if(r.err==='locked'){toast(CLERR.locked);return true}return false}
 
@@ -588,7 +593,7 @@ function clApplyGroup(rows){
     ['prompt','reply','extra'].forEach(k=>take('ai',f,k,si[k],S.ai[f][k],v=>{S.ai[f][k]=v}));
   });
   if(!CL.themeDirty){if(CL.seed&&me.theme==null&&S.theme!=null)CL.themeDirty=true;else S.theme=me.theme==null?null:me.theme}
-  const prevStatus=S.status,hadPack=!!S.pack;
+  const prevStatus=S.status,hadPack=!!S.pack,wasLocked=!!S.locked,wasSent=!!S.sentA;
   S.status=me.status;S.returnNote=me.return_note||'';S.locked=!!me.locked;S.lockedAt=me.locked_at?Date.parse(me.locked_at):0;
   S.sentA=!!me.result_sent;S.submittedAt=me.submitted_at?Date.parse(me.submitted_at):0;
   S.pack=src&&src.status==='approved'?{from:pv(S.g),to:S.g,theme:src.theme,qs:src.q||{sh:{},ns:{}},at:Date.parse(src.updated_at)||0}:null;
@@ -596,6 +601,9 @@ function clApplyGroup(rows){
     if(!hadPack&&S.pack){toast('收到第 '+(pv(S.g)+1)+' 組的題目了');if(S.step<3)S.step=3}
     if(prevStatus!=='returned'&&S.status==='returned'){toast('題目被退回，請補充後重新送審');S.step=1}
     else if(prevStatus!=='approved'&&S.status==='approved')toast('主辦通過你們的題目了');
+    if(hadPack&&!S.pack)toast('第 '+(pv(S.g)+1)+' 組的題目被主辦收回修改，通過後會再送來');
+    if(wasLocked&&!S.locked){toast('主辦解鎖了，可以再修改解題，改好要重新鎖定');if(S.step>3)S.step=3}
+    else if(wasSent&&!S.sentA){toast('主辦退回成果，可以再改 AI 對比，改好重新送出');if(S.step>4)S.step=4}
   }
 }
 function clApplyHost(rows,fbs,hs){
@@ -606,7 +614,7 @@ function clApplyHost(rows,fbs,hs){
   if(!CL.first)idx7.forEach(g=>{
     if(ib[g]&&ib[g].status==='pending'&&!(H.inbox[g]&&H.inbox[g].status==='pending'))toast('第 '+(g+1)+' 組送審了');
     if(rs[g]&&!H.results[g])toast('收到第 '+(g+1)+' 組的成果')});
-  H.inbox=ib;H.results=rs;
+  H.inbox=ib;H.results=rs;H.lock={};idx7.forEach(g=>{if(rows[g])H.lock[g]=!!rows[g].locked});
   fbs.forEach(f=>{if(!CL.fbDirty.has(f.g))H.fb[f.g]={rate:f.rate||'',note:f.note||'',lect:f.lect||''}});
   const st=(hs[0]&&hs[0].state)||{};
   H.cases={...(st.cases||{})};
