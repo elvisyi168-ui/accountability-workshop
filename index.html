@@ -303,7 +303,7 @@ function gStep4(){
   <div class="tabs">${TR.map(t=>`<button class="tab ${S.tab===t.k?'on':''}" onclick="setTab('${t.k}')">${t.name}</button>`).join('')}</div>
   <div class="card"><label style="margin-top:0">我們是怎麼問 AI 的</label><textarea maxlength="2000" oninput="setAI('prompt',this.value)" placeholder="把你們問 AI 的話貼在這裡">${E(ai.prompt)}</textarea>
   <label>AI 的回答（最多 2000 字，較長請摘錄）</label><textarea style="min-height:160px" maxlength="2000" oninput="setAI('reply',this.value)">${E(ai.reply)}</textarea>
-  <label>AI 幫我們多想到的重點（自己圈 2～3 點）</label><textarea maxlength="2000" oninput="setAI('extra',this.value)" placeholder="例如：AI 提醒要設定追蹤的回報日；AI 想到要先跟護理長確認人力…">${E(ai.extra)}</textarea></div>
+  <label>AI 幫我們多想到的重點：圈 2～3 點，各寫一句「採用／不採用，為什麼」</label><textarea maxlength="2000" oninput="setAI('extra',this.value)" placeholder="例如：採用，AI 提醒要訂等待上限，我們原本沒想到；不採用，備用車目前調不出來，先列為下一步…">${E(ai.extra)}</textarea></div>
   <div class="bottom noprint"><button class="btn pri" onclick="goStep(5)">下一步：送出成果</button></div>`;
 }
 /* --- 5 送出成果 --- */
