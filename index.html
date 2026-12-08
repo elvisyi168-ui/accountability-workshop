@@ -392,7 +392,7 @@ function hReview(){
   const H=S.host,ib=H.inbox;const sel=H.sel!==null&&ib[H.sel]?H.sel:null;
   const packCode=g=>mk('P',nx(g),{from:g,to:nx(g),theme:ib[g].theme,qs:ib[g].qs});
   const st={pending:['待審','wait'],approved:['通過','ok'],returned:['退回','no']};
-  return `${CL.on?'<div class="card tape"><h2><span class="mark">收題</span></h2><p class="sub" style="margin:0">各組按送審，題目會自動出現在下面。按「看」審題，通過後會自動送給下一組。</p></div>':'<div class="card tape"><h2><span class="mark">收題</span></h2><p class="sub">各組傳來的代碼，整串貼在這裡，一次貼一個。</p><textarea class="code" id="intake" placeholder="貼上組別傳來的代碼（QF1:…）"></textarea><button class="btn pri" onclick="intake()">收下</button></div>'}
+  return progTable()+`${CL.on?'<div class="card tape"><h2><span class="mark">收題</span></h2><p class="sub" style="margin:0">各組按送審，題目會自動出現在下面。按「看」審題，通過後會自動送給下一組。</p></div>':'<div class="card tape"><h2><span class="mark">收題</span></h2><p class="sub">各組傳來的代碼，整串貼在這裡，一次貼一個。</p><textarea class="code" id="intake" placeholder="貼上組別傳來的代碼（QF1:…）"></textarea><button class="btn pri" onclick="intake()">收下</button></div>'}
   <div class="card"><h2><span class="mark">七組進度</span></h2><table>${idx7.map(g=>{const x=ib[g];const s=x?st[x.status]:[CL.on?'還沒送審':'還沒收到',''];return `<tr style="${sel===g?'background:var(--yell)':''}"><td><b>第${g+1}組</b></td><td>${x?E((T[x.theme]||['?'])[0]):''}</td><td><span class="chip ${s[1]}">${s[0]}</span></td><td>${x?`<button class="btn small" onclick="selGroup(${g})">看</button>`:''}</td></tr>`}).join('')}</table></div>
   ${sel!==null?`<div class="card"><h2>第 ${sel+1} 組的題目</h2><p class="sub">主題：${E((T[ib[sel].theme]||['?'])[0])}</p>${TR.map(t=>`<h3>${t.name}</h3>${scenHTML(ib[sel].qs[t.k])}`).join('')}
   <div style="margin-top:14px"><button class="btn grn" onclick="approve(${sel})">通過</button></div><label>要退回的話，請寫要補充什麼</label><textarea id="note${sel}" maxlength="2000" placeholder="例如：請補上車隊端的時間限制，以及先前試過的做法">${E(ib[sel].note)}</textarea><button class="btn" onclick="retGroup(${sel})">退回請補充</button>
@@ -425,9 +425,13 @@ function caseEditor(g,{k,name}){
   <label for="case-owner-${key}">接手人或部門</label><input id="case-owner-${key}" maxlength="80" value="${E(c.owner)}" oninput="${set('owner')}">
   <label for="case-due-${key}">回報日</label><input id="case-due-${key}" type="date" value="${E(c.due)}" oninput="${set('due')}"></div>`;
 }
+function progTable(){const P=S.host.prog;if(!CL.on||!P||!Object.keys(P).length)return '';const tot=QL.length;
+  const row=g=>{const p=P[g];if(!p)return '';const st=p.sent?['已送成果','ok']:p.locked?(p.ai.every(n=>n===3)?['AI 寫完，待送成果','wait']:['已鎖定，做 AI 中','wait']):p.hasPack?['解題中','']:['等題目',''];
+    return `<tr><td>第 ${g+1} 組</td><td>第 ${pv(g)+1} 組</td><td>${TR.map((t,i)=>t.name.replace('課現場','')+' '+p.ans[i]+'/'+tot).join('<br>')}</td><td>${p.locked?'✓':'—'}</td><td>${p.locked?TR.map((t,i)=>t.name.replace('課現場','')+' '+p.ai[i]+'/3').join('<br>'):'—'}</td><td><span class="chip ${st[1]}">${st[0]}</span></td></tr>`};
+  return `<div class="card noprint"><h2>解題進度</h2><p class="sub" style="margin-top:0">自動更新，只能看。解題每格寫好才算數；AI 對比每個分頁 3 格。</p><div style="overflow-x:auto"><table><tr><th>組別</th><th>解哪組的題</th><th>解題格數</th><th>人腦版鎖定</th><th>AI 對比</th><th>狀態</th></tr>${idx7.map(row).join('')}</table></div></div>`}
 function hShow(){
   const H=S.host,rs=H.results,sel=H.rsel,src=sel===null?null:pv(sel),fb=H.fb[sel]||{};
-  return `${CL.on?'<div class="card tape"><h2><span class="mark">發表回饋</span></h2><p class="sub">各組送出成果會自動出現在下面。</p></div>':'<div class="card tape"><h2><span class="mark">收成果</span></h2><p class="sub">各組傳來的成果代碼貼在這裡。</p><textarea class="code" id="intake" placeholder="貼上成果代碼（QF1:A…）"></textarea><button class="btn pri" onclick="intake()">收下</button></div>'}
+  return progTable()+`${CL.on?'<div class="card tape"><h2><span class="mark">發表回饋</span></h2><p class="sub">各組送出成果會自動出現在下面。</p></div>':'<div class="card tape"><h2><span class="mark">收成果</span></h2><p class="sub">各組傳來的成果代碼貼在這裡。</p><textarea class="code" id="intake" placeholder="貼上成果代碼（QF1:A…）"></textarea><button class="btn pri" onclick="intake()">收下</button></div>'}
   <div class="card"><h2>逐題行動追蹤</h2><p class="sub">各組兩題分開記錄。請出題人直接回應，再記下現場結論、接手人與回報日。</p>
   <button class="btn small" onclick="exportCases()">匯出 14 題行動清單（CSV）</button>
   <table>${idx7.map(g=>{const from=pv(g);return `<tr style="${sel===g?'background:var(--yell)':''}"><td><b>第 ${g+1} 組解題</b><br><span class="sub">第 ${from+1} 組出題</span></td><td>${TR.map(({k,name})=>{const done=caseComplete(trackedCase(from,k));return `<span class="sub">${E(name)} </span><span id="case-list-${caseKey(from,k)}" class="chip ${done?'ok':'wait'}">${done?'已記錄':'待補'}</span>`}).join('<br>')}</td><td><button class="btn small" onclick="setRs(${g})">${rs[g]?'投影與記錄':'記錄'}</button></td></tr>`}).join('')}</table></div>
@@ -615,6 +619,7 @@ function clApplyHost(rows,fbs,hs){
     if(ib[g]&&ib[g].status==='pending'&&!(H.inbox[g]&&H.inbox[g].status==='pending'))toast('第 '+(g+1)+' 組送審了');
     if(rs[g]&&!H.results[g])toast('收到第 '+(g+1)+' 組的成果')});
   H.inbox=ib;H.results=rs;H.lock={};idx7.forEach(g=>{if(rows[g])H.lock[g]=!!rows[g].locked});
+  H.prog={};idx7.forEach(g=>{const r=rows[g];if(!r)return;const a=r.ans||{},ai=r.ai||{};H.prog[g]={ans:TR.map(({k})=>(a[k]||[]).filter((v,i)=>answerReady(i,v)).length),ai:TR.map(({k})=>['prompt','reply','extra'].filter(f=>len((ai[k]||{})[f])>=2).length),locked:!!r.locked,sent:!!r.result_sent,hasPack:!!(rows[pv(g)]&&rows[pv(g)].status==='approved')}});
   fbs.forEach(f=>{if(!CL.fbDirty.has(f.g))H.fb[f.g]={rate:f.rate||'',note:f.note||'',lect:f.lect||''}});
   const st=(hs[0]&&hs[0].state)||{};
   H.cases={...(st.cases||{})};
