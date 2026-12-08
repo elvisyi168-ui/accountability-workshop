@@ -175,7 +175,7 @@ function compareHTML(d,big){
   const out=TR.map(t=>{
     const q=(d.qs||{})[t.k]||{},a=(d.ans||{})[t.k]||[],ai=(d.ai||{})[t.k]||{};
     return `<div class="card ${big?'':'soft'}"><h2><span class="mark">${t.name}</span></h2>
-    <details ${big?'':'open'}><summary>題目（${E(q.role||'')}）</summary>${scenHTML(q)}</details>
+    <details open><summary>題目（${E(q.role||'')}）</summary>${scenHTML(q)}</details>
     <div class="cmp" style="margin-top:12px"><div class="l"><h3>我們組想的</h3>${QL.map((x,i)=>`<div class="qa ${big?'big':''}"><b>${x[0]}</b>${E(a[i]||'—')}</div>`).join('')}</div>
     <div class="r"><h3>AI 幫我們多想到的</h3><div class="pre ${big?'big':''}">${E(ai.extra||'—')}</div>
     <details><summary>我們怎麼問 AI</summary><div class="pre">${E(ai.prompt||'—')}</div></details>
